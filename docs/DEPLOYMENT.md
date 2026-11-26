@@ -29,7 +29,9 @@ None of these require payment. Do not enable paid add-ons without deciding to.
 
 1. Push this repository to GitHub, then **Add New → Project** in Vercel and import it.
 2. **Root Directory:** `apps/web` (Vercel detects Next.js and pnpm). `apps/web/vercel.json` sets the build command
-   `pnpm --dir ../.. db:migrate && pnpm build`, so migrations are applied on every deploy (idempotent).
+   `pnpm --dir ../.. db:generate && pnpm --dir ../.. db:migrate && pnpm build`: the Prisma client is generated
+   explicitly (Vercel restores `node_modules` from cache, so `postinstall` does not always run) and migrations are
+   applied on every deploy (idempotent).
 3. Environment variables (Production, and Preview if you use it):
 
    | Variable                 | Value                                                                                |
