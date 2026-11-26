@@ -1,0 +1,46 @@
+# Manual live check of every provider adapter from GitHub's runners (no database needed).
+# Use it after deploying, or whenever a provider starts failing, to see whether GitHub IPs are accepted.
+name: Verify providers
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Departure date YYYY-MM-DD (default: 12 days from today)'
+        required: false
+        type: string
+      from:
+        description: 'Origin city id'
+        required: false
+        default: tehran
+        type: string
+      to:
+        description: 'Destination city id'
+        required: false
+        default: mashhad
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter "@tm/worker..."
+      - name: Search every provider live
+        env:
+          DATE: ${{ inputs.date }}
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+        run: |
+          set -- "--from=${FROM:-tehran}" "--to=${TO:-mashhad}"
+          if [ -n "$DATE" ]; then set -- "$@" "--date=$DATE"; fi
+          pnpm --filter @tm/worker verify-providers "$@"
