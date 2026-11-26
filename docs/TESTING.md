@@ -55,4 +55,4 @@ the suites refuse to run against `DATABASE_URL` and they wipe the test database.
 ## Not automated
 
 - Real Telegram delivery is verified manually (the live worker run on 2026-11-26 delivered real alerts); CI uses a mock.
-- Provider behaviour from GitHub/Vercel IP ranges is only observable after deployment.
+- Provider behaviour from GitHub runners: run the manual **Verify providers** workflow (all 8 passed on 2026-11-26).

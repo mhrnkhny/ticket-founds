@@ -10,7 +10,7 @@ Legend: ✅ implemented and verified · 🟡 implemented, not externally verifie
 - ✅ Next.js 16 App Router, Tailwind v4, shadcn/ui, Persian RTL (Vazirmatn)
 - ✅ Prisma 7 + PostgreSQL, migrations with CHECK constraints, drift check
 - ✅ Docker Compose: Postgres (+ test DB) and `--profile app` web + worker containers (built and run)
-- ✅ CI workflow (validated with actionlint); 🟡 not yet run on GitHub
+- ✅ CI workflow — green on GitHub (first run, all steps)
 
 ### Application
 
@@ -30,7 +30,7 @@ Legend: ✅ implemented and verified · 🟡 implemented, not externally verifie
 
 - ✅ Alibaba (train, flight, bus), MrBilit (train, flight, bus), Ghasedak24 (train), Safar724 (bus) — live-verified
 - ⛔ Raja (403 + CAPTCHA), ⛔ Flytoday (robots.txt disallows its API)
-- 🟡 Behaviour from GitHub/Vercel IP ranges
+- ✅ Works from GitHub Actions runners (Verify providers workflow); 🟡 Vercel IPs untested
 
 ### Telegram
 

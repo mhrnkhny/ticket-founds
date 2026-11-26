@@ -47,7 +47,8 @@ by the availability engine.
 
 Live verification = `pnpm --filter @tm/worker verify-providers --date=2026-12-08` (Tehran → Mashhad, 6 adults) plus
 a full worker cycle through the database. All requests were made without login, cookies or CAPTCHA, from a
-non-Iranian IP. **Not yet verified from GitHub Actions or Vercel IP ranges** — check the first runs after deploying.
+non-Iranian IP, and again **from GitHub Actions runners** (workflow _Verify providers_, 2026-11-26: all 8 combinations
+returned results). Vercel's IP ranges are not verified yet (only used by the manual "check now").
 
 | Provider   | Transport | Endpoint(s)                                                                                           | Verdict        |
 | ---------- | --------- | ----------------------------------------------------------------------------------------------------- | -------------- |
