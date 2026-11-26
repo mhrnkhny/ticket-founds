@@ -24,7 +24,7 @@ Legend: ✅ implemented and verified · 🟡 implemented, not externally verifie
 - ✅ Availability engine (7 statuses, passenger matching, filters, staleness, verification before alert)
 - ✅ Worker: once / continuous / manual / cleanup; leases, retries, timeouts, circuit breaker, recovery, heartbeats
 - ✅ Retention cleanup, storage report
-- 🟡 GitHub Actions schedule (workflow ready; runs only after you push to GitHub)
+- ✅ GitHub Actions worker runs against Neon (manual run verified); schedule every 15 min (best-effort)
 
 ### Providers
 
@@ -38,7 +38,7 @@ Legend: ✅ implemented and verified · 🟡 implemented, not externally verifie
 
 ### Deployment
 
-- 🟡 Vercel config (`apps/web/vercel.json`), Neon setup guide, GitHub secrets guide — need your accounts
+- ✅ Deployed: Vercel production (https://ticket-monitor-black.vercel.app), Neon database, GitHub secrets; Monitor workflow enabled and verified
 
 ## Next improvements
 

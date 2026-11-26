@@ -3,9 +3,11 @@
 Target: **Neon Free** (Postgres) + **Vercel Hobby** (web) + **GitHub Actions** (worker) + **Telegram Bot API**.
 None of these require payment. Do not enable paid add-ons without deciding to.
 
-> Status at the time of writing: everything below is prepared and the build/migrations/workflows were verified
-> locally (`next build` without secrets, `prisma migrate deploy`, `actionlint`). **No Neon project, Vercel project or
-> GitHub repository has been created by the author** — those need your accounts.
+> **Deployed 2026-11-26:** production at <https://ticket-monitor-black.vercel.app> (Vercel project `ticket-monitor`,
+> Git-connected, Node 24, Corepack on for pnpm 11), database on Neon project `ticket-monitor` (`aws-us-east-1`,
+> Postgres 18, migrations applied, providers seeded), GitHub secrets `DATABASE_URL`, `TELEGRAM_BOT_TOKEN`,
+> `TELEGRAM_CHAT_ID` set, Monitor workflow enabled and a manual run succeeded against Neon. The steps below are how
+> it was done (and how to redo it elsewhere).
 
 ## 1. Neon
 
@@ -42,6 +44,7 @@ None of these require payment. Do not enable paid add-ons without deciding to.
    | `TELEGRAM_CHAT_ID`       | optional if set in Settings                                                          |
    | `LOG_LEVEL`              | `info`                                                                               |
 
+   Also set `ENABLE_EXPERIMENTAL_COREPACK=1` so Vercel uses the pnpm version pinned in `packageManager`.
    Never set `ENABLE_TEST_PROVIDERS` in production (the app refuses to start if it is `true` on Vercel production).
 
 4. Deploy, open `/setup`, create the administrator, then delete `ADMIN_BOOTSTRAP_SECRET` and redeploy.
