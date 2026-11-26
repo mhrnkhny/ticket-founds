@@ -34,6 +34,7 @@ and `PROVIDER_ERROR`. An error or an empty result is never treated as sold out.
 - **Worker** (standalone TypeScript): one-shot (GitHub Actions), continuous (local), manual and cleanup modes;
   due-time scheduling, lease locks in PostgreSQL, bounded concurrency, per-provider rate limits, timeouts,
   retries with jitter, retry budget, circuit breaker, crash recovery, heartbeats.
+- **Daily Telegram summary** (runs, checks, each request's status) so silence is never mistaken for a failure.
 - **Telegram** via a durable outbox: idempotent enqueue (unique dedupe key), retries with backoff, flood-control
   handling, crash reconciliation, manual resend, test message.
 - **Security**: better-auth (scrypt hashes, DB sessions, DB-backed login rate limit), one-time `/setup`
@@ -81,6 +82,7 @@ pnpm worker:once                  # one cycle (what GitHub Actions runs)
 pnpm worker:continuous            # keep checking every WORKER_LOOP_INTERVAL_MS
 pnpm --filter @tm/worker check --request=<id> [--provider=mrbilit]   # one request now
 pnpm --filter @tm/worker verify-providers --date=2026-12-08           # live check of every adapter
+pnpm cron:setup                    # external 15-minute scheduler (docs/WORKER.md)
 ```
 
 Everything in containers instead: `docker compose --profile app up --build` (web on :3000, continuous worker).

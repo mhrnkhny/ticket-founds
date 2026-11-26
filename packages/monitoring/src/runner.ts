@@ -31,6 +31,7 @@ import {
 } from './availability';
 import { runCleanup } from './cleanup';
 import { isAutoTitle } from './requests';
+import { maybeEnqueueDailySummary } from './summary';
 import {
   CIRCUIT,
   MinIntervalLimiter,
@@ -272,6 +273,10 @@ export async function runCycle(deps: EngineDeps, opts: RunOptions): Promise<RunS
     else if (counters.failed > 0) status = 'PARTIAL';
 
     if (!opts.signal?.aborted) {
+      // The dashboard's "check now" is a user request; the daily summary belongs to the worker's own runs.
+      if (opts.trigger !== 'DASHBOARD' && (await maybeEnqueueDailySummary(db, settings, now()))) {
+        log.info('daily summary queued');
+      }
       const delivered = await dispatchOutbox(
         { db, telegram: deps.telegram, envChatId: deps.envChatId, log },
         { now, deadline: deadline + 60_000 },

@@ -15,6 +15,7 @@ const TYPES: Record<string, string> = {
   PARTIAL: 'ظرفیت ناقص',
   PROVIDER_ERROR: 'خطای ارائه‌دهنده',
   WORKER_HEALTH: 'سلامت ورکر',
+  DAILY_SUMMARY: 'گزارش روزانه',
   TEST: 'آزمایشی',
 };
 

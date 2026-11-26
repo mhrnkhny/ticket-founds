@@ -15,6 +15,12 @@ on:
         description: 'Optional: check only this monitoring request id (manual recovery / debugging)'
         required: false
         type: string
+      source:
+        description: 'manual, or cron when called by the external scheduler (cron-job.org) on the 15-minute slots'
+        required: false
+        default: manual
+        type: choice
+        options: [manual, cron]
 
 # One worker at a time. A run that is still going makes the next one wait (never cancelled mid-check);
 # database leases additionally guarantee no target is processed twice even if two runs overlap.
@@ -55,7 +61,9 @@ jobs:
           WORKER_MAX_CONCURRENCY: '4'
           WORKER_TIMEOUT_MS: '480000'
           LOG_LEVEL: info
-          SCHEDULE_CRON: ${{ github.event.schedule }}
+          # GitHub's own schedule and the external cron (same slots) both count as scheduled runs.
+          WORKER_SCHEDULED: ${{ github.event_name == 'schedule' || inputs.source == 'cron' }}
+          SCHEDULE_CRON: ${{ github.event.schedule || (inputs.source == 'cron' && '3-59/15 * * * *') || '' }}
           REQUEST_ID: ${{ inputs.request_id }}
         run: |
           if [ -n "$REQUEST_ID" ]; then

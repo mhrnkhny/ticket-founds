@@ -86,7 +86,7 @@ async function main(): Promise<number> {
   }
 
   const trigger =
-    env.GITHUB_EVENT_NAME === 'schedule'
+    process.env.WORKER_SCHEDULED === 'true' || env.GITHUB_EVENT_NAME === 'schedule'
       ? 'SCHEDULED'
       : env.GITHUB_EVENT_NAME === 'workflow_dispatch'
         ? 'WORKFLOW_DISPATCH'

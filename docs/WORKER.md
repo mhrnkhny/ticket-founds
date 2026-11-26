@@ -78,6 +78,34 @@ plan, ≈ US$20/month at 0.25 CU always on). Prisma Postgres Free (200k operatio
 GitHub Actions minutes are free because the repository is public (private repos: 2,000 min/month; a 15-minute
 schedule ≈ 2,900 min).
 
+## External scheduler (cron-job.org)
+
+GitHub's own cron can start late, skip runs, or take a while to start after a workflow is (re)enabled. A free
+[cron-job.org](https://cron-job.org) job calls GitHub's `workflow_dispatch` API on the same slots (minutes 3, 18, 33,
+48 UTC) with `source=cron`; those runs are recorded as **scheduled** (slot, delay and gaps are tracked as usual).
+GitHub's cron stays enabled as a backup — if both fire, the concurrency group queues the second run and leases make
+it a no-op.
+
+Setup (once):
+
+1. **GitHub token** — <https://github.com/settings/personal-access-tokens/new>: _Fine-grained_, repository access
+   **Only select repositories → ticket-founds**, permission **Actions: Read and write** (nothing else), expiry
+   e.g. 1 year. Put it in the repo-root `.env` as `GH_DISPATCH_TOKEN=`.
+2. **cron-job.org** — create a free account → _Settings_ → _API key_. Put it in `.env` as `CRONJOB_API_KEY=`.
+3. `pnpm cron:setup` — verifies the token with one real dispatch, then creates (or updates) the job
+   `ticket-monitor-worker`. Re-running is safe.
+
+Trade-off: cron-job.org stores the GitHub token in the job's request headers. That is why the token is limited to one
+repository and to starting workflows; revoke it on GitHub to cut access. cron-job.org e-mails you if the call fails 3
+times in a row (e.g. the token expired).
+
+## Daily summary
+
+Once a day, after the hour set in **تنظیمات** (default 21:00 Tehran), the next worker run sends a short Telegram
+report: worker runs and checks in the last 24 h, alerts sent, each active request's current status and last change,
+and providers with consecutive failures. It exists so a quiet bot is never mistaken for a broken one. Exactly one per
+Tehran day (dedupe key `daily-summary:<date>`); the dashboard's "check now" does not send it.
+
 ## Configuration
 
 `WORKER_MODE`, `WORKER_MAX_CONCURRENCY` (default 4), `WORKER_TIMEOUT_MS` (8 min), `WORKER_LOOP_INTERVAL_MS` (60 s),

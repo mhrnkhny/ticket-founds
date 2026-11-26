@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { availabilityButtons, escapeHtml, formatAvailabilityMessage, formatTestMessage } from './format';
+import {
+  availabilityButtons,
+  escapeHtml,
+  formatAvailabilityMessage,
+  formatDailySummary,
+  formatTestMessage,
+} from './format';
 import { TelegramError, createTelegramClient } from './telegram';
 
 const TOKEN = '123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
@@ -137,5 +143,36 @@ describe('message formatting', () => {
     const m = formatAvailabilityMessage({ ...base, isTestData: true, options: many });
     expect(m).toContain('داده آزمایشی');
     expect(m.length).toBeLessThanOrEqual(4000);
+  });
+});
+
+describe('daily summary', () => {
+  it('reads as Persian text and explains silence', () => {
+    const m = formatDailySummary({
+      date: '2026-11-26',
+      runs: 96,
+      lastRunAt: new Date('2026-11-26T17:18:00Z'),
+      checksOk: 540,
+      checksFailed: 3,
+      alertsSent: 0,
+      requests: [
+        {
+          transportType: 'TRAIN',
+          origin: 'tehran',
+          destination: 'mashhad',
+          departureDate: '2026-12-08',
+          status: 'AVAILABLE',
+          lastChangeAt: new Date('2026-11-26T14:03:44Z'),
+        },
+      ],
+      troubledProviders: [{ name: 'علی‌بابا', failures: 5 }],
+    });
+    expect(m).not.toMatch(/[0-9]/);
+    expect(m).toContain('۹۶ اجرای ورکر');
+    expect(m).toContain('آخرین اجرا ساعت ۲۰:۴۸');
+    expect(m).toContain('✅ موجود');
+    expect(m).toContain('آخرین تغییر: ۵ آذر ۱۴۰۵، ساعت ۱۷:۳۳');
+    expect(m).toContain('علی‌بابا · ۵ خطای پیاپی');
+    expect(m).toContain('وضعیت درخواست‌ها تغییری نکرده');
   });
 });

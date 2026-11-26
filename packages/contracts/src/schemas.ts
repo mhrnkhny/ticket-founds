@@ -162,6 +162,10 @@ export const appSettingsSchema = z.object({
   executionRetentionDays: z.number().int().min(1).max(30),
   notificationRetentionDays: z.number().int().min(1).max(90),
   workerHealthAlerts: z.boolean(),
+  /** Once-a-day Telegram summary so silence is never mistaken for a broken bot. */
+  dailySummary: z.boolean(),
+  /** Hour (Asia/Tehran, 0–23) after which the day's summary is sent by the next worker run. */
+  dailySummaryHour: z.number().int().min(0).max(23),
 });
 export type AppSettings = z.infer<typeof appSettingsSchema>;
 
@@ -173,4 +177,6 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   executionRetentionDays: 7,
   notificationRetentionDays: 30,
   workerHealthAlerts: true,
+  dailySummary: true,
+  dailySummaryHour: 21,
 };

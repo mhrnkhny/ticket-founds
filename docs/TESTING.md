@@ -10,7 +10,7 @@
 `TEST_DATABASE_URL` must point to a separate database (the Docker init script creates `ticket_monitor_test`);
 the suites refuse to run against `DATABASE_URL` and they wipe the test database.
 
-## What is covered (last run: 88 unit, 29 integration, 11 E2E — all passing)
+## What is covered (last run: 89 unit, 31 integration, 11 E2E — all passing)
 
 **Unit**
 

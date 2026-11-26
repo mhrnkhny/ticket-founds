@@ -2,7 +2,8 @@
 
 ## Daily health check (dashboard → سلامت سیستم)
 
-- **Last worker run** older than ~20 min → GitHub skipped/delayed runs or the schedule is disabled.
+- **Daily summary** missing in Telegram = no worker run after the summary hour; check the items below.
+- **Last worker run** older than ~35 min → GitHub skipped/delayed runs or the schedule is disabled.
   Run **Actions → Monitor → Run workflow**; if schedules were disabled (60 days of inactivity), re-enable them.
 - **Delayed runs** (> 10 min after their cron slot) and **gaps** (> 20 min between scheduled runs) are normal on
   GitHub occasionally; frequent gaps mean you need a permanent worker (`pnpm worker:continuous`).

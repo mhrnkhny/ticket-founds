@@ -1,9 +1,11 @@
 import {
+  AVAILABILITY_LABELS,
   type AvailabilityStatus,
   type PassengerConfiguration,
   TRANSPORT_LABELS,
   type TransportType,
   cityName,
+  formatFaDate,
   formatFaDateLong,
   formatToman,
   requiredSeats,
@@ -155,6 +157,70 @@ export function formatWorkerHealthMessage(i: { gapMinutes: number; lastRunAt: st
 
 export function formatTestMessage(at: Date): string {
   return `✅ <b>اتصال ربات تلگرام برقرار است</b>\nهشدارهای پایش بلیط به این گفتگو ارسال می‌شوند.\n🕐 ${faMoment(at)}`;
+}
+
+export interface DailySummaryInput {
+  /** Tehran calendar date of the summary, "YYYY-MM-DD". */
+  date: string;
+  runs: number;
+  lastRunAt: Date | null;
+  checksOk: number;
+  checksFailed: number;
+  alertsSent: number;
+  requests: {
+    transportType: TransportType;
+    origin: string;
+    destination: string;
+    departureDate: string;
+    status: AvailabilityStatus | null;
+    lastChangeAt: Date | null;
+  }[];
+  troubledProviders: { name: string; failures: number }[];
+}
+
+const STATUS_ICON: Record<AvailabilityStatus, string> = {
+  AVAILABLE: '✅',
+  PARTIAL: '🟡',
+  SOLD_OUT: '⛔',
+  NOT_OPENED: '⏳',
+  UNKNOWN: '❔',
+  PROVIDER_UNAVAILABLE: '⚠️',
+  PROVIDER_ERROR: '⚠️',
+};
+
+/** "۵ آذر ۱۴۰۵، ساعت ۱۷:۳۳" */
+function faShortMoment(d: Date): string {
+  return `${formatFaDate(tehranDate(d))}، ساعت ${toFaDigits(tehranTime(d))}`;
+}
+
+/** Once-a-day "still alive" report, so a quiet bot is never mistaken for a broken one. */
+export function formatDailySummary(i: DailySummaryInput): string {
+  const lines = ['📊 <b>گزارش روزانه‌ی پایش بلیط</b>', `📅 ${formatFaDateLong(i.date)}`, ''];
+  lines.push(
+    `🤖 ${fa(i.runs)} اجرای ورکر در ۲۴ ساعت گذشته${i.lastRunAt ? ` · آخرین اجرا ساعت ${toFaDigits(tehranTime(i.lastRunAt))}` : ''}`,
+  );
+  lines.push(`🔎 ${fa(i.checksOk)} بررسی موفق${i.checksFailed ? ` · ${fa(i.checksFailed)} ناموفق` : ''}`);
+  lines.push(`🔔 ${fa(i.alertsSent)} هشدار موجودی ارسال شد`);
+  lines.push('', '📋 <b>درخواست‌های فعال</b>');
+  if (!i.requests.length) lines.push('درخواست فعالی وجود ندارد.');
+  for (const r of i.requests.slice(0, 10)) {
+    lines.push(
+      `• ${TRANSPORT_LABELS[r.transportType]} ${escapeHtml(cityName(r.origin))} ← ${escapeHtml(cityName(r.destination))} · ${formatFaDate(r.departureDate)}`,
+    );
+    const status = r.status
+      ? `${STATUS_ICON[r.status]} ${AVAILABILITY_LABELS[r.status]}`
+      : '⏱ هنوز بررسی نشده';
+    lines.push(`   ${status}${r.lastChangeAt ? ` · آخرین تغییر: ${faShortMoment(r.lastChangeAt)}` : ''}`);
+  }
+  if (i.requests.length > 10) lines.push(`➕ و ${fa(i.requests.length - 10)} درخواست دیگر`);
+  if (i.troubledProviders.length) {
+    lines.push('', '⚠️ <b>ارائه‌دهندگان دارای خطا</b>');
+    for (const p of i.troubledProviders) lines.push(`• ${escapeHtml(p.name)} · ${fa(p.failures)} خطای پیاپی`);
+  }
+  if (!i.alertsSent && i.requests.length) {
+    lines.push('', 'ℹ️ هشداری نیامده چون وضعیت درخواست‌ها تغییری نکرده است؛ پایش ادامه دارد.');
+  }
+  return clip(lines.join('\n'));
 }
 
 export const POSSIBLE_DUPLICATE_PREFIX = '🔁 <i>(ممکن است این پیام تکراری باشد)</i>\n';

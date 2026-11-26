@@ -10,6 +10,7 @@ import {
   runCleanup,
   runCycle,
   expireRequests,
+  maybeEnqueueDailySummary,
 } from '../src';
 import { DEFAULT_APP_SETTINGS, addDays, tehranDate } from '@tm/contracts';
 
@@ -34,6 +35,8 @@ beforeEach(async () => {
   await resetDb(db);
   await seedUser(db);
   await db.appSetting.create({ data: { key: 'telegram', value: { chatId: '42' } } });
+  // Keeps results independent of the time of day the suite runs; the summary has its own tests.
+  await db.appSetting.create({ data: { key: 'app', value: { dailySummary: false } } });
 });
 
 const opts: RunOptions = { trigger: 'LOCAL_ONCE', verifyDelayMs: 0, maxRetries: 1 };
@@ -496,6 +499,47 @@ describe('notification outbox', () => {
     await db.notification.createMany({ data, skipDuplicates: true });
     await db.notification.createMany({ data, skipDuplicates: true });
     expect(await db.notification.count()).toBe(1);
+  });
+});
+
+describe('daily summary', () => {
+  const at = (tehran: string) => new Date(`${tehran}+03:30`);
+  const settings = { ...DEFAULT_APP_SETTINGS, dailySummary: true, dailySummaryHour: 21 };
+
+  it('is queued once per Tehran day, only after the configured hour', async () => {
+    const registry = registryOf(stubProvider('p1', () => result([option(87)])).provider);
+    await seedRequest(db, registry);
+    await runCycle(deps(registry), opts); // one real run so the summary has data
+    expect(await maybeEnqueueDailySummary(db, settings, at('2026-11-26T20:59:00'))).toBe(false);
+    expect(await maybeEnqueueDailySummary(db, settings, at('2026-11-26T21:05:00'))).toBe(true);
+    expect(await maybeEnqueueDailySummary(db, settings, at('2026-11-26T23:50:00'))).toBe(false);
+    expect(await maybeEnqueueDailySummary(db, settings, at('2026-11-27T21:00:00'))).toBe(true);
+    expect(
+      await maybeEnqueueDailySummary(db, { ...settings, dailySummary: false }, at('2026-11-28T22:00:00')),
+    ).toBe(false);
+    const rows = await db.notification.findMany({
+      where: { type: 'DAILY_SUMMARY' },
+      orderBy: { createdAt: 'asc' },
+    });
+    expect(rows.map((r) => r.dedupeKey)).toEqual(['daily-summary:2026-11-26', 'daily-summary:2026-11-27']);
+    expect(rows[0]!.message).toContain('گزارش روزانه');
+    expect(rows[0]!.message).toContain('✅ موجود');
+  });
+
+  it('is sent by worker runs but not by the dashboard check', async () => {
+    const registry = registryOf(stubProvider('p1', () => result([])).provider);
+    await db.appSetting.update({
+      where: { key: 'app' },
+      data: { value: { dailySummary: true, dailySummaryHour: 0 } },
+    });
+    const tg = fakeTelegram();
+    await runCycle(deps(registry, tg.client), { ...opts, trigger: 'DASHBOARD' });
+    expect(tg.sent).toHaveLength(0);
+    await runCycle(deps(registry, tg.client), opts);
+    expect(tg.sent).toHaveLength(1);
+    expect(tg.sent[0]!.html).toContain('گزارش روزانه');
+    await runCycle(deps(registry, tg.client), opts);
+    expect(tg.sent).toHaveLength(1);
   });
 });
 

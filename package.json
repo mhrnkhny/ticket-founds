@@ -22,7 +22,8 @@
     "db:seed": "pnpm --filter @tm/worker seed",
     "worker:once": "pnpm --filter @tm/worker start:once",
     "worker:continuous": "pnpm --filter @tm/worker start:continuous",
-    "worker:cleanup": "pnpm --filter @tm/worker cleanup"
+    "worker:cleanup": "pnpm --filter @tm/worker cleanup",
+    "cron:setup": "node scripts/setup-external-cron.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

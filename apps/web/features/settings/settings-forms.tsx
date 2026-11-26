@@ -256,6 +256,40 @@ export function AppSettingsForm({ initial }: { initial: AppSettings }) {
               onCheckedChange={(v) => setS({ ...s, workerHealthAlerts: v })}
             />
           </div>
+          <div className="space-y-3 rounded-lg border border-dashed p-3">
+            <div className="flex items-center justify-between">
+              <Label htmlFor="summary">گزارش روزانه در تلگرام</Label>
+              <Switch
+                id="summary"
+                checked={s.dailySummary}
+                onCheckedChange={(v) => setS({ ...s, dailySummary: v })}
+              />
+            </div>
+            {s.dailySummary && (
+              <div className="flex items-center gap-2">
+                <Label htmlFor="summary-hour" className="shrink-0">
+                  ارسال بعد از ساعت
+                </Label>
+                <select
+                  id="summary-hour"
+                  className="h-9 rounded-md border bg-card px-3 text-sm"
+                  value={s.dailySummaryHour}
+                  onChange={(e) => setS({ ...s, dailySummaryHour: Number(e.target.value) })}
+                >
+                  {Array.from({ length: 24 }, (_, h) => (
+                    <option key={h} value={h}>
+                      {`${String(h).padStart(2, '0')}:۰۰`.replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]!)}
+                    </option>
+                  ))}
+                </select>
+                <span className="text-xs text-muted-foreground">به وقت تهران</span>
+              </div>
+            )}
+            <p className="text-xs text-muted-foreground">
+              هر روز یک پیام کوتاه: تعداد بررسی‌ها، وضعیت درخواست‌ها و خطاها؛ تا سکوت ربات با خرابی اشتباه
+              گرفته نشود.
+            </p>
+          </div>
           <Button type="submit" disabled={!!pending}>
             {pending === 'save' && <Loader2 className="animate-spin" />} ذخیره
           </Button>

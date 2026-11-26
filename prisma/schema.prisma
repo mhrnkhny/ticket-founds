@@ -165,6 +165,7 @@ enum NotificationType {
   PARTIAL
   PROVIDER_ERROR
   WORKER_HEALTH
+  DAILY_SUMMARY
   TEST
 }
 
