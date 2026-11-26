@@ -56,7 +56,8 @@ None of these require payment. Do not enable paid add-ons without deciding to.
    Run it once manually: **Actions → Monitor → Run workflow**. Check the run log and the dashboard's System Health.
 3. Scheduled runs are best-effort (see WORKER.md); GitHub disables schedules after 60 days of repository inactivity —
    re-enable them on the Actions tab.
-4. **Minutes:** a 5-minute schedule is free only for public repositories (details in WORKER.md → Cost note).
+4. **Budget:** the schedule is every 15 minutes to stay inside Neon Free (details in WORKER.md → Free-tier budget).
+   The repository is public, so Actions minutes are free.
 5. `ci.yml` runs formatting, lint, typecheck, unit, migration drift check, integration, production build and E2E on
    every push/PR to `main`.
 

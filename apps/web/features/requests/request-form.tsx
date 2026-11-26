@@ -502,7 +502,8 @@ export function RequestForm({
                 )}
               />
               <p className="text-xs text-muted-foreground">
-                زمان‌بندی GitHub Actions بهترین‌تلاش است و ممکن است دیرتر اجرا شود.
+                ورکر میزبانی‌شده هر ۱۵ دقیقه اجرا می‌شود (بهترین‌تلاش)؛ بازه‌ی کوتاه‌تر فقط با ورکر دائمی معنا
+                دارد.
               </p>
             </div>
             <div className="flex items-center justify-between gap-2">

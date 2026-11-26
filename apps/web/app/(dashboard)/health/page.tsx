@@ -39,7 +39,7 @@ export default async function HealthPage() {
       </>
     );
   }
-  const workerLate = h.minutesSinceLastRun === null || h.minutesSinceLastRun > 20;
+  const workerLate = h.minutesSinceLastRun === null || h.minutesSinceLastRun > 35;
   return (
     <>
       <PageHeader
@@ -73,15 +73,15 @@ export default async function HealthPage() {
           <Timer className="size-4" />
           <AlertTitle>تأخیر در اجرای ورکر</AlertTitle>
           <AlertDescription className="text-amber-900">
-            {workerLate && <p>بیش از ۲۰ دقیقه از آخرین اجرای ورکر گذشته است.</p>}
+            {workerLate && <p>بیش از ۳۵ دقیقه از آخرین اجرای ورکر گذشته است (زمان‌بندی: هر ۱۵ دقیقه).</p>}
             {h.missedGaps > 0 && (
               <p>
-                {fa(h.missedGaps)} وقفه بیش از ۲۰ دقیقه بین اجراهای زمان‌بندی‌شده اخیر (بیشترین:{' '}
+                {fa(h.missedGaps)} وقفه بیش از ۳۵ دقیقه بین اجراهای زمان‌بندی‌شده اخیر (بیشترین:{' '}
                 {fa(h.maxGapMinutes)} دقیقه).
               </p>
             )}
             {h.overdueTargets > 0 && (
-              <p>{fa(h.overdueTargets)} بررسی بیش از ۳۰ دقیقه عقب افتاده است (در اجرای بعدی انجام می‌شود).</p>
+              <p>{fa(h.overdueTargets)} بررسی بیش از ۴۵ دقیقه عقب افتاده است (در اجرای بعدی انجام می‌شود).</p>
             )}
             <p>
               برای بازیابی، workflow «Monitor» را دستی از تب Actions اجرا کنید یا وضعیت فعال بودن زمان‌بندی را

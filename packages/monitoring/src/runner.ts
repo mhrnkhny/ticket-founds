@@ -91,7 +91,7 @@ type Target = MonitoringProvider & { request: MonitoringRequest; provider: Provi
 const STALE_RUN_MS = 10 * 60_000;
 const LEASE_MS = 5 * 60_000;
 const PROVIDER_ERROR_ALERT_AFTER = 3;
-const WORKER_GAP_ALERT_MS = 30 * 60_000;
+const WORKER_GAP_ALERT_MS = 60 * 60_000; // 4× the 15-minute schedule
 
 const STATUS_RANK: Record<AvailabilityStatus, number> = {
   AVAILABLE: 0,

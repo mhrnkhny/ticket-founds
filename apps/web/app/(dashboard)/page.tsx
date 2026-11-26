@@ -73,7 +73,7 @@ export default async function OverviewPage() {
                   <dt>اعلان ارسالی</dt>
                   <dd className="text-foreground">{fa(o.lastRun.notificationsSent)}</dd>
                 </dl>
-                {minutesAgo !== null && minutesAgo > 20 && (
+                {minutesAgo !== null && minutesAgo > 35 && (
                   <p className="rounded-md bg-amber-50 p-2 text-amber-800">
                     بیش از {fa(minutesAgo)} دقیقه از آخرین اجرا گذشته است. زمان‌بندی GitHub Actions تضمینی
                     نیست؛ صفحه سلامت سیستم را ببینید.

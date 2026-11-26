@@ -179,7 +179,8 @@ export function isPositive(status: AvailabilityStatus | null | undefined): boole
 
 /** An observation older than this must not be shown as current. */
 export function staleAfterMs(checkIntervalMinutes: number): number {
-  return Math.max(3 * checkIntervalMinutes, 20) * 60_000;
+  // Floor of 45 min: the hosted worker runs every 15 min and GitHub can start runs late.
+  return Math.max(3 * checkIntervalMinutes, 45) * 60_000;
 }
 
 export function isStale(observedAt: Date | null, checkIntervalMinutes: number, now = new Date()): boolean {

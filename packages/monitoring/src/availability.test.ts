@@ -150,7 +150,8 @@ describe('staleness', () => {
   it('marks old observations stale', () => {
     const now = new Date('2026-11-26T12:00:00Z');
     expect(isStale(new Date('2026-11-26T11:50:00Z'), 5, now)).toBe(false);
-    expect(isStale(new Date('2026-11-26T11:30:00Z'), 5, now)).toBe(true);
+    expect(isStale(new Date('2026-11-26T11:30:00Z'), 5, now)).toBe(false);
+    expect(isStale(new Date('2026-11-26T11:00:00Z'), 5, now)).toBe(true);
     expect(isStale(null, 5, now)).toBe(true);
   });
 });

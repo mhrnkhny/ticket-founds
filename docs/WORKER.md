@@ -45,7 +45,7 @@ up to `WORKER_MAX_TARGETS_PER_RUN`; the rest stay due for the next cycle (never 
 
 ## GitHub Actions (`.github/workflows/monitor.yml`)
 
-- `schedule: '3-59/5 * * * *'` (minutes 3, 8, 13, … — away from the top of the hour) + `workflow_dispatch`
+- `schedule: '3-59/15 * * * *'` (minutes 3, 18, 33, 48 — away from the top of the hour) + `workflow_dispatch`
   (optional `request_id` input for manual recovery).
 - Scheduled runs only on the default branch (job-level guard; GitHub also only schedules the default branch).
 - `concurrency: ticket-monitor-worker` with `cancel-in-progress: false`: an overlapping run waits; leases protect
@@ -55,15 +55,28 @@ up to `WORKER_MAX_TARGETS_PER_RUN`; the rest stay due for the next cycle (never 
 - The cron string is passed as `SCHEDULE_CRON`; the worker stores the scheduled slot, the actual start, the actual
   finish and the delay for every run. System Health shows delayed runs (> 10 min late) and gaps (> 20 min).
 
-**Five-minute scheduling is best-effort, not guaranteed.** GitHub may start scheduled runs late, skip them under
+**Scheduling is best-effort, not guaranteed.** GitHub may start scheduled runs late, skip them under
 load, and disables schedules after 60 days without repository activity. Overdue targets are processed on the next
 successful run. If you need tighter timing, run `pnpm worker:continuous` on an always-on machine (same database).
 
-### Cost note
+### Free-tier budget
 
-On a **private** repository each run is billed as at least one minute: 288 runs/day ≈ 8,600 min/month, above the
-2,000 free minutes. Options: make the repository public (standard runners are free for public repos), lengthen the
-cron (e.g. every 15 min ≈ 2,900 min — still above; every 30 min ≈ 1,450 min fits), or use the continuous worker.
+The schedule is **every 15 minutes**, not 5, because of Neon Free (checked 2026-11-26: 100 CU-hours per project per
+month, minimum 0.25 CU, fixed 5-minute scale-to-zero; exceeding it suspends the database until next month):
+
+| Schedule | Neon awake                               | CU-hours / month | Fits?                            |
+| -------- | ---------------------------------------- | ---------------- | -------------------------------- |
+| 5 min    | always (never idle 5 min)                | ≈ 180            | ❌ suspended around day 17       |
+| 10 min   | ≈ 60 %                                   | ≈ 108            | ❌ borderline                    |
+| 15 min   | ≈ 40 % (1 min run + 5 min idle-to-sleep) | ≈ 72             | ✅ (dashboard use adds a little) |
+
+A request's own interval can still be 5 minutes; with the hosted worker it is effectively checked every ~15 minutes.
+For real 5-minute checks run `pnpm worker:continuous` against a database without compute-hour limits (or a paid Neon
+plan, ≈ US$20/month at 0.25 CU always on). Prisma Postgres Free (200k operations/month) was also evaluated: an idle
+5-minute schedule alone uses ≈ 130k operations, leaving room for only a handful of checks.
+
+GitHub Actions minutes are free because the repository is public (private repos: 2,000 min/month; a 15-minute
+schedule ≈ 2,900 min).
 
 ## Configuration
 

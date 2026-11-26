@@ -5,8 +5,10 @@ name: Monitor
 
 on:
   schedule:
-    # Every 5 minutes at minute 3, 8, 13, … (offset away from the top of the hour, when GitHub is busiest).
-    - cron: '3-59/5 * * * *'
+    # Every 15 minutes at minute 3, 18, 33, 48 (offset away from the top of the hour, when GitHub is busiest).
+    # Not 5: with checks every 5 minutes Neon Free never scales to zero (5-minute idle rule) and would use
+    # ~180 of its 100 CU-hours a month. Every 15 minutes ≈ 75 CU-hours. See docs/WORKER.md → "Free-tier budget".
+    - cron: '3-59/15 * * * *'
   workflow_dispatch:
     inputs:
       request_id:

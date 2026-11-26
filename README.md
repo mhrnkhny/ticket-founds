@@ -3,7 +3,7 @@
 Monitors Iranian train, flight and bus ticket sellers for seat availability and alerts you on Telegram when a
 **real, verified** match for your whole group appears.
 
-> Example: _Train, Tehran → Mashhad, 2026-12-08, 6 adults, providers MrBilit + Ghasedak24, every 5 minutes._
+> Example: _Train, Tehran → Mashhad, 2026-12-08, 6 adults, providers MrBilit + Ghasedak24, checked every 15 minutes._
 > If only 4 seats are free, that is reported as **partial**, never as available.
 
 The system distinguishes seven states and never guesses: `AVAILABLE`, `PARTIAL`, `SOLD_OUT` (only when the provider
@@ -108,9 +108,9 @@ readable list of what is missing.
 
 ## Deployment (zero budget)
 
-Vercel Hobby (web) + Neon Free (Postgres) + GitHub Actions (worker every ~5 min, best-effort) + Telegram Bot API.
-Step by step: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). **Read the GitHub Actions minutes note there**: a 5-minute
-schedule fits the free tier only in a public repository.
+Vercel Hobby (web) + Neon Free (Postgres) + GitHub Actions (worker every ~15 min, best-effort) + Telegram Bot API.
+Step by step: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Why 15 and not 5 minutes: checks every 5 minutes keep Neon
+Free awake around the clock (~180 of its 100 CU-hours a month); see [docs/WORKER.md](docs/WORKER.md#free-tier-budget).
 
 ## Telegram
 

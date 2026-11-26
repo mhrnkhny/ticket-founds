@@ -162,7 +162,8 @@ export const appSettingsSchema = z.object({
 export type AppSettings = z.infer<typeof appSettingsSchema>;
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
-  defaultCheckIntervalMinutes: 5,
+  // The hosted worker runs every 15 minutes (Neon Free budget); shorter intervals need a permanent worker.
+  defaultCheckIntervalMinutes: 15,
   defaultNotifyPartial: false,
   availabilityRetentionDays: 30,
   executionRetentionDays: 7,

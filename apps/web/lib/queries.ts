@@ -209,7 +209,7 @@ export async function listNotifications(
 /** A scheduled run is "delayed" when GitHub started it more than 10 minutes after its cron slot. */
 const DELAYED_MS = 10 * 60_000;
 /** Gap between consecutive scheduled runs that means runs were skipped or the schedule is disabled. */
-const MISSED_GAP_MS = 20 * 60_000;
+const MISSED_GAP_MS = 35 * 60_000; // schedule is every 15 min
 
 export async function systemHealth() {
   const started = Date.now();
@@ -232,7 +232,7 @@ export async function systemHealth() {
       getAppSettings(db()),
       getTelegramChatId(db()),
       db().monitoringProvider.count({
-        where: { request: { status: 'ACTIVE' }, nextCheckAt: { lt: new Date(Date.now() - 30 * 60_000) } },
+        where: { request: { status: 'ACTIVE' }, nextCheckAt: { lt: new Date(Date.now() - 45 * 60_000) } },
       }),
     ]);
   const scheduled = runs.filter((r) => r.trigger === 'SCHEDULED');

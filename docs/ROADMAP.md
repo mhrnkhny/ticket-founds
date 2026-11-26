@@ -43,7 +43,7 @@ Legend: ✅ implemented and verified · 🟡 implemented, not externally verifie
 ## Next improvements
 
 1. Deploy and watch the first day of GitHub runs; confirm providers accept GitHub/Vercel IPs.
-2. A permanent worker (any always-on machine or a free VM) for reliable 5-minute timing; GitHub stays as backup.
+2. A permanent worker (any always-on machine or a free VM) for 5-minute timing (needs a paid Neon plan or a database without compute-hour limits); GitHub stays as backup.
 3. More providers (e.g. payaneh.ir for buses; official airline/agency APIs if credentials become available).
 4. Content-Security-Policy with nonces.
 5. Optional Redis/BullMQ queue (see ARCHITECTURE.md → "Moving to a permanent worker").

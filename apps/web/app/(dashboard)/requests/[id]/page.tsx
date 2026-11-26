@@ -113,8 +113,8 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
           <CardHeader>
             <CardTitle className="text-base">ارائه‌دهندگان و آخرین نتایج</CardTitle>
             <CardDescription>
-              نتیجه‌ای که از {fa(3 * r.checkIntervalMinutes)} دقیقه قدیمی‌تر باشد «قدیمی» علامت می‌خورد و
-              موجودی فعلی محسوب نمی‌شود.
+              نتیجه‌ای که از {fa(Math.max(3 * r.checkIntervalMinutes, 45))} دقیقه قدیمی‌تر باشد «قدیمی» علامت
+              می‌خورد و موجودی فعلی محسوب نمی‌شود.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

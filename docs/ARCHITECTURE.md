@@ -15,7 +15,7 @@
                          │ PostgreSQL  │  Neon Free (prod) / Docker (local)
                          └──────▲──────┘
                                 │
-   GitHub Actions (cron ~5 min) │            Telegram Bot API
+   GitHub Actions (cron ~15 min) │            Telegram Bot API
    workers/monitor --mode=once ─┴──► runCycle ──► outbox dispatcher ──► sendMessage
    (or --mode=continuous on any machine)
 ```
