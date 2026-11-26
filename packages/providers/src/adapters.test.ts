@@ -27,7 +27,8 @@ describe('alibaba parsers', () => {
     expect(t370.availableSeats).toBe(4); // 87 free but max 4 passengers per order
     expect(t370.description).toContain('حداکثر 4');
     const soldOut = r.options.find((o) => o.serviceNumber === '584')!;
-    expect(soldOut).toMatchObject({ soldOut: true, availableSeats: 0 });
+    expect(soldOut).toMatchObject({ soldOut: true, availableSeats: 0, isCompartment: true });
+    expect(t370.isCompartment).toBe(false); // open-seat wagon
   });
   it('train: an empty list is NO_RESULTS, not sold out', () => {
     expect(parseAlibabaTrain(fx('alibaba/train-results-far-empty.json'), URL_)).toMatchObject({
@@ -62,7 +63,13 @@ describe('mrbilit parsers', () => {
   it('train: one option per wagon class, sold-out classes explicit', () => {
     const r = parseMrbilitTrain(fx('mrbilit/train-results.json'), URL_);
     const open = r.options.find((o) => o.serviceNumber === '318' && (o.availableSeats ?? 0) > 0)!;
-    expect(open).toMatchObject({ availableSeats: 69, price: { amount: 9_150_500 }, compartment: 'FAMILY' });
+    expect(open).toMatchObject({
+      availableSeats: 69,
+      price: { amount: 9_150_500 },
+      compartment: 'FAMILY',
+      isCompartment: false,
+    });
+    expect(parseMrbilitBus(fx('mrbilit/bus-results.json'), URL_).options[0]!.isCompartment).toBeNull();
     expect(r.options.some((o) => o.soldOut && o.price === null)).toBe(true);
   });
   it('train: alwaysHasTrain with no trains is NOT_OPENED', () => {
@@ -91,6 +98,7 @@ describe('ghasedak24 parser', () => {
       availableSeats: 87,
       price: { amount: 18_250_000, currency: 'IRR' },
       departureTime: '2026-12-08T04:15:00.000Z',
+      isCompartment: false, // iscompartment: 0
     });
   });
   it('empty departure list is NO_RESULTS; status failed is a provider error', () => {

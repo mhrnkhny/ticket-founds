@@ -56,6 +56,28 @@ const faDate = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
   month: 'long',
   day: 'numeric',
 });
+const faDateLong = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+  timeZone: APP_TIMEZONE,
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+/** "سه‌شنبه ۱۷ آذر ۱۴۰۵" for a Tehran calendar date. */
+export function formatFaDateLong(date: string): string {
+  // Assembled from parts: ICU's default order for this pattern differs between runtimes.
+  const parts = faDateLong.formatToParts(new Date(`${date}T12:00:00+03:30`));
+  const get = (t: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === t)?.value ?? '';
+  return `${get('weekday')} ${get('day')} ${get('month')} ${get('year')}`;
+}
+
+const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+/** Latin digits → Persian digits (keeps everything else). */
+export function toFaDigits(s: string): string {
+  return s.replace(/[0-9]/g, (d) => FA_DIGITS[Number(d)]!);
+}
+
 const faDateTime = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
   timeZone: APP_TIMEZONE,
   year: 'numeric',

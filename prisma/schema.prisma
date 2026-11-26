@@ -373,6 +373,8 @@ model Notification {
   snapshot                AvailabilitySnapshot? @relation(fields: [snapshotId], references: [id], onDelete: SetNull)
   availabilityFingerprint String?
   message                 String
+  /// Telegram inline keyboard: rows of URL buttons, e.g. [[{ "text": "خرید", "url": "https://…" }]].
+  buttons                 Json?
   chatId                  String?
   deliveryStatus          DeliveryStatus        @default(PENDING)
   attempts                Int                   @default(0)

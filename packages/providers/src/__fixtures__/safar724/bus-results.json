@@ -4,9 +4,7 @@
       "minPrice": "16040000",
       "maxPrice": "16615000"
     },
-    "vehicleTypes": [
-      "Bus"
-    ],
+    "vehicleTypes": ["Bus"],
     "terminals": {
       "originTerminals": [
         {

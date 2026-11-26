@@ -21,6 +21,7 @@ export const fixtureProvider: TicketProvider = {
     reportsSeatCount: true,
     reportsPrice: true,
     reportsTrainCompartment: false,
+    reportsWagonType: false,
     reportsSalesNotOpened: false,
     minRequestIntervalMs: 0,
     timeoutMs: 5_000,
@@ -41,6 +42,7 @@ export const fixtureProvider: TicketProvider = {
       carrier: 'FIXTURE',
       seatsIsLowerBound: false,
       compartment: null,
+      isCompartment: null,
       bookingUrl: null,
     };
     return {

@@ -45,6 +45,8 @@ export function requiredSeats(p: PassengerConfiguration): number {
 }
 
 export type TrainCompartment = 'ANY' | 'FAMILY' | 'MEN' | 'WOMEN';
+/** Wagon layout: closed compartments (کوپه‌ای) or open seating (سالنی / اتوبوسی). */
+export type TrainWagon = 'ANY' | 'COMPARTMENT' | 'SALON';
 
 export interface SearchFilters {
   /** Inclusive, in IRR. */
@@ -55,6 +57,8 @@ export interface SearchFilters {
   departureTimeTo?: string | undefined;
   /** Train only, honoured only when the provider reports compartment gender. */
   trainCompartment?: TrainCompartment | undefined;
+  /** Train only, honoured only when the provider reports the wagon layout. */
+  trainWagon?: TrainWagon | undefined;
 }
 
 export interface NormalizedSearchRequest {
@@ -89,6 +93,8 @@ export interface TicketOption {
   soldOut: boolean;
   price: Money | null;
   compartment: Exclude<TrainCompartment, 'ANY'> | 'MIXED' | null;
+  /** Train wagon layout: true = compartments (کوپه), false = open seating, null = not reported / not a train. */
+  isCompartment: boolean | null;
   bookingUrl: string | null;
 }
 
@@ -109,6 +115,7 @@ export interface ProviderCapabilities {
   reportsSeatCount: boolean;
   reportsPrice: boolean;
   reportsTrainCompartment: boolean;
+  reportsWagonType: boolean;
   reportsSalesNotOpened: boolean;
   /** Minimum ms between two requests to this provider. */
   minRequestIntervalMs: number;

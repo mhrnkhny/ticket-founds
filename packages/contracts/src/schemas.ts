@@ -36,6 +36,7 @@ export const filtersSchema = z
     departureTimeFrom: hhmm.optional(),
     departureTimeTo: hhmm.optional(),
     trainCompartment: z.enum(['ANY', 'FAMILY', 'MEN', 'WOMEN']).optional(),
+    trainWagon: z.enum(['ANY', 'COMPARTMENT', 'SALON']).optional(),
   })
   .refine((f) => f.priceMin === undefined || f.priceMax === undefined || f.priceMin <= f.priceMax, {
     message: 'حداقل قیمت باید کمتر از حداکثر باشد',
@@ -99,6 +100,9 @@ export function refineMonitoringRequest(r: BaseRequest, ctx: z.RefinementCtx, no
   }
   if (r.filters.trainCompartment && r.filters.trainCompartment !== 'ANY' && r.transportType !== 'TRAIN') {
     ctx.addIssue({ code: 'custom', path: ['filters', 'trainCompartment'], message: 'فقط برای قطار' });
+  }
+  if (r.filters.trainWagon && r.filters.trainWagon !== 'ANY' && r.transportType !== 'TRAIN') {
+    ctx.addIssue({ code: 'custom', path: ['filters', 'trainWagon'], message: 'فقط برای قطار' });
   }
   if (r.notifications.partialMinSeats > r.passengers.adults + r.passengers.children) {
     ctx.addIssue({

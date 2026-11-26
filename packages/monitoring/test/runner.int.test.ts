@@ -58,6 +58,9 @@ describe('runCycle: availability and notifications', () => {
     expect(tg.sent).toHaveLength(1);
     expect(tg.sent[0]!.html).toContain('ظرفیت پیدا شد');
     expect(tg.sent[0]!.html).toContain('تأیید شد');
+    expect(tg.sent[0]!.buttons).toEqual([
+      [{ text: '🛒 خرید از Stub p1', url: 'https://example.invalid/book' }],
+    ]);
 
     const target = await db.monitoringProvider.findFirstOrThrow();
     expect(target).toMatchObject({ lastStatus: 'AVAILABLE', consecutiveFailures: 0, lockedBy: null });
@@ -136,6 +139,30 @@ describe('runCycle: availability and notifications', () => {
     await runCycle(deps(registry), opts);
     t = await db.monitoringProvider.findFirstOrThrow();
     expect([t.lastStatus, t.lastReason]).toEqual(['UNKNOWN', 'EMPTY_RESULT']);
+  });
+
+  it('"only compartments" ignores open-seat wagons and alerts for a compartment wagon', async () => {
+    const s = stubProvider('p1', () =>
+      result([
+        option(40, { key: 'salon', serviceNumber: '318', isCompartment: false }),
+        option(8, { key: 'coupe', serviceNumber: '370', isCompartment: true }),
+      ]),
+    );
+    const registry = registryOf(s.provider);
+    const tg = fakeTelegram();
+    await seedRequest(db, registry, { filters: { trainWagon: 'COMPARTMENT' } });
+    await runCycle(deps(registry, tg.client), opts);
+    expect(tg.sent).toHaveLength(1);
+    expect(tg.sent[0]!.html).toContain('قطار ۳۷۰');
+    expect(tg.sent[0]!.html).not.toContain('قطار ۳۱۸');
+    expect(tg.sent[0]!.html).toContain('کوپه‌ای');
+  });
+
+  it('rejects the wagon filter for a provider that does not report wagon layout', async () => {
+    const s = stubProvider('p1', () => result([]), { reportsWagonType: false });
+    await expect(
+      seedRequest(db, registryOf(s.provider), { filters: { trainWagon: 'COMPARTMENT' } }),
+    ).rejects.toThrow(/نوع واگن/);
   });
 
   it('records NOT_OPENED separately from sold out', async () => {
@@ -410,6 +437,27 @@ describe('notification outbox', () => {
     expect(by('SENT')[0]!.sentAt).not.toBeNull();
     expect(by('FAILED')[0]!.failureReason).toContain('chat not found');
     expect(by('PENDING')[0]!.nextAttemptAt.getTime()).toBeGreaterThan(Date.now());
+  });
+
+  it('follows a group that was upgraded to a supergroup and remembers the new chat id', async () => {
+    await queue(1);
+    const tg = fakeTelegram((n) =>
+      n === 1
+        ? new TelegramError(
+            'Bad Request: group chat was upgraded to a supergroup chat',
+            400,
+            true,
+            undefined,
+            '-1009999',
+          )
+        : 'ok',
+    );
+    const r = await dispatchOutbox({ db, telegram: tg.client, log: silentLog }, noSleep);
+    expect(r.sent).toBe(1);
+    expect(tg.sent[0]!.chatId).toBe('-1009999');
+    expect((await db.appSetting.findUniqueOrThrow({ where: { key: 'telegram' } })).value).toEqual({
+      chatId: '-1009999',
+    });
   });
 
   it('leaves notifications queued when Telegram is not configured', async () => {

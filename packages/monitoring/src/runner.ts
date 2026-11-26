@@ -12,6 +12,7 @@ import {
 import type { Db, MonitoringProvider, MonitoringRequest, Provider, WorkerTrigger } from '@tm/database';
 import {
   type TelegramClient,
+  availabilityButtons,
   dispatchOutbox,
   formatAvailabilityMessage,
   formatProviderErrorMessage,
@@ -29,6 +30,7 @@ import {
   stateFingerprint,
 } from './availability';
 import { runCleanup } from './cleanup';
+import { isAutoTitle } from './requests';
 import {
   CIRCUIT,
   MinIntervalLimiter,
@@ -634,7 +636,7 @@ async function persistSuccess(
             availabilityFingerprint: notifyFp,
             source: result.source,
             message: formatAvailabilityMessage({
-              title: t.request.title,
+              customTitle: isAutoTitle(t.request) ? null : t.request.title,
               transportType: t.request.transportType,
               origin: buildSearchRequest(t).origin,
               destination: buildSearchRequest(t).destination,
@@ -648,11 +650,12 @@ async function persistSuccess(
               providerName: t.provider.name,
               status: options.some((o) => o.match === 'FULL') ? 'AVAILABLE' : 'PARTIAL',
               options,
-              bookingUrl: options[0]?.bookingUrl ?? result.searchUrl,
               observedAt: now.toISOString(),
               verified,
               isTestData: result.source !== 'LIVE',
             }),
+            buttons:
+              availabilityButtons(t.provider.name, options[0]?.bookingUrl ?? result.searchUrl) ?? undefined,
           },
         ],
         skipDuplicates: true, // dedupeKey unique: the same alert can never be queued twice

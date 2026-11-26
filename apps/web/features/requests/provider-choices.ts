@@ -21,6 +21,7 @@ export async function providerChoices(): Promise<ProviderChoice[]> {
           Object.entries(a.capabilities.supportedCities).map(([k, v]) => [k, [...(v ?? [])]]),
         ),
         reportsTrainCompartment: a.capabilities.reportsTrainCompartment,
+        reportsWagonType: a.capabilities.reportsWagonType,
       },
     ];
   });

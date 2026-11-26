@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { escapeHtml, formatAvailabilityMessage } from './format';
+import { availabilityButtons, escapeHtml, formatAvailabilityMessage, formatTestMessage } from './format';
 import { TelegramError, createTelegramClient } from './telegram';
 
 const TOKEN = '123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
@@ -54,7 +54,7 @@ describe('telegram client', () => {
 
 describe('message formatting', () => {
   const base = {
-    title: 'سفر <script>',
+    customTitle: 'سفر <script>',
     transportType: 'TRAIN' as const,
     origin: 'tehran',
     destination: 'mashhad',
@@ -63,48 +63,76 @@ describe('message formatting', () => {
     passengers: { adults: 6, children: 0, infants: 0 },
     providerName: 'A & B',
     status: 'AVAILABLE' as const,
-    bookingUrl: 'https://x.test/?a=1&b=2',
     observedAt: '2026-11-26T10:00:00.000Z',
     verified: true,
     isTestData: false,
+  };
+  const train = {
+    serviceNumber: '370',
+    carrier: 'رجا',
+    description: '4 ستاره  سالنی پردیس',
+    departureTime: '2026-12-08T04:15:00.000Z',
+    availableSeats: 85,
+    seatsIsLowerBound: false,
+    price: { amount: 18_250_000 },
+    isCompartment: false,
   };
   it('escapes HTML everywhere user or provider text appears', () => {
     expect(escapeHtml('<a href="x">&</a>')).toBe('&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;');
     const m = formatAvailabilityMessage({ ...base, options: [] });
     expect(m).toContain('سفر &lt;script&gt;');
     expect(m).toContain('A &amp; B');
-    expect(m).toContain('href="https://x.test/?a=1&amp;b=2"');
+  });
+  it('uses Persian digits and dates only: no Latin digits or ISO timestamps to scramble RTL', () => {
+    const m = formatAvailabilityMessage({ ...base, options: [train] });
+    expect(m).not.toMatch(/[0-9]/);
+    expect(m).toContain('سه‌شنبه ۱۷ آذر ۱۴۰۵');
+    expect(m).toContain('قطار ۳۷۰ · رجا');
+    expect(m).toContain('⏰ ۰۷:۴۵');
+    expect(m).toContain('سالنی · ۴ ستاره سالنی پردیس');
+    expect(formatTestMessage(new Date('2026-11-26T14:03:00Z'))).not.toMatch(/[0-9]/);
   });
   it('shows price and departure only when the provider confirmed them', () => {
-    const opt = {
-      serviceNumber: '370',
-      carrier: 'رجا',
-      description: null,
-      availableSeats: 6,
-      seatsIsLowerBound: false,
-    };
     const without = formatAvailabilityMessage({
       ...base,
-      options: [{ ...opt, departureTime: null, price: null }],
+      options: [{ ...train, departureTime: null, price: null }],
     });
     expect(without).not.toContain('تومان');
-    expect(without).not.toContain('حرکت');
-    const withPrice = formatAvailabilityMessage({
+    expect(without).not.toContain('⏰');
+    expect(formatAvailabilityMessage({ ...base, options: [train] })).toContain('تومان');
+  });
+  it('partial messages say how many of the requested seats exist', () => {
+    const m = formatAvailabilityMessage({
       ...base,
-      options: [{ ...opt, departureTime: '2026-12-08T04:15:00.000Z', price: { amount: 9_150_500 } }],
+      status: 'PARTIAL',
+      options: [{ ...train, availableSeats: 4 }],
     });
-    expect(withPrice).toContain('تومان');
-    expect(withPrice).toContain('حرکت ۰۷:۴۵');
+    expect(m).toContain('ظرفیت ناقص');
+    expect(m).toContain('فقط ۴ صندلی از ۶');
+  });
+  it('isolates Latin fragments so they cannot reorder the line', () => {
+    const m = formatAvailabilityMessage({
+      ...base,
+      transportType: 'FLIGHT',
+      options: [
+        { ...train, serviceNumber: 'IR452', carrier: 'Iran Air', description: null, isCompartment: null },
+      ],
+    });
+    expect(m).toContain('\u2068IR۴۵۲\u2069');
+  });
+  it('builds a buy button only for http(s) links', () => {
+    expect(availabilityButtons('مستربلیط', 'https://mrbilit.com/x?a=1&b=2')).toEqual([
+      [{ text: '🛒 خرید از مستربلیط', url: 'https://mrbilit.com/x?a=1&b=2' }],
+    ]);
+    expect(availabilityButtons('x', null)).toBeNull();
+    expect(availabilityButtons('x', 'javascript:alert(1)')).toBeNull();
   });
   it('labels fixture data and stays under the Telegram length limit', () => {
     const many = Array.from({ length: 200 }, (_, i) => ({
+      ...train,
       serviceNumber: String(i),
       carrier: 'x'.repeat(50),
       description: 'y'.repeat(120),
-      departureTime: null,
-      availableSeats: 9,
-      seatsIsLowerBound: true,
-      price: null,
     }));
     const m = formatAvailabilityMessage({ ...base, isTestData: true, options: many });
     expect(m).toContain('داده آزمایشی');

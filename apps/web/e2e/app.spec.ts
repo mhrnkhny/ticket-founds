@@ -104,6 +104,27 @@ test.describe('signed in', () => {
     }[];
     expect(messages.at(-1)).toMatchObject({ chatId: '424242' });
     expect(messages.at(-1)!.text).toContain('اتصال ربات تلگرام برقرار است');
+    expect(messages.at(-1)!.text).not.toMatch(/[0-9]/); // Persian digits only
+  });
+
+  test('pick a Telegram group found by the bot and send to it', async ({ request }) => {
+    await page.goto('/settings');
+    await page.getByRole('button', { name: 'یافتن گفتگوها' }).click();
+    await expect(page.getByText('گروه سفر')).toBeVisible();
+    await page.getByRole('button', { name: 'انتخاب' }).click();
+    await expect(page.getByText('گفتگو انتخاب شد')).toBeVisible();
+    await expect(page.getByLabel('شناسه چت (Chat ID)')).toHaveValue('-1001234567890');
+    await page.waitForTimeout(10_500); // test messages are limited to one per 10 s
+    await page.getByRole('button', { name: 'ارسال پیام آزمایشی' }).click();
+    await expect(page.getByText('پیام آزمایشی ارسال شد')).toBeVisible();
+    const messages = (await (await request.get('http://127.0.0.1:3199/__messages')).json()) as {
+      chatId: string;
+    }[];
+    expect(messages.at(-1)!.chatId).toBe('-1001234567890');
+    // Switch back so later alerts go to the original test chat.
+    await page.getByLabel('شناسه چت (Chat ID)').fill('424242');
+    await page.getByRole('button', { name: 'ذخیره', exact: true }).first().click();
+    await expect(page.getByText('شناسه چت ذخیره شد')).toBeVisible();
   });
 
   test('create, check, edit, pause/resume a train request (6 passengers, 4 seats → partial)', async ({

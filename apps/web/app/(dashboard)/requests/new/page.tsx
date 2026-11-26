@@ -39,6 +39,7 @@ export default async function NewRequestPage() {
           departureTimeFrom: '',
           departureTimeTo: '',
           trainCompartment: 'ANY',
+          trainWagon: 'ANY',
           notifyPartial: settings.defaultNotifyPartial,
           partialMinSeats: 1,
           notifyProviderErrors: false,

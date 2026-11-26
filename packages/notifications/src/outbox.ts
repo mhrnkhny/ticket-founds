@@ -1,7 +1,7 @@
 import type { Logger } from '@tm/config';
 import type { Db } from '@tm/database';
 import { POSSIBLE_DUPLICATE_PREFIX } from './format';
-import { TelegramError, type TelegramClient } from './telegram';
+import { type InlineButton, TelegramError, type TelegramClient } from './telegram';
 
 export const OUTBOX = {
   maxAttempts: 8,
@@ -17,6 +17,15 @@ export async function resolveChatId(db: Db, envChatId: string | undefined): Prom
   const row = await db.appSetting.findUnique({ where: { key: 'telegram' } });
   const fromDb = (row?.value as { chatId?: string } | null)?.chatId;
   return fromDb || envChatId || null;
+}
+
+async function saveChatId(db: Db, chatId: string) {
+  const value = { chatId };
+  await db.appSetting.upsert({
+    where: { key: 'telegram' },
+    create: { key: 'telegram', value },
+    update: { value },
+  });
 }
 
 /**
@@ -36,7 +45,15 @@ export async function reconcileOutbox(db: Db, now: Date): Promise<number> {
 async function claim(db: Db, now: Date, limit: number, ids?: string[]) {
   const leaseUntil = new Date(now.getTime() + OUTBOX.leaseMs);
   const onlyIds = ids?.length ? ids : null;
-  return db.$queryRaw<{ id: string; message: string; possibleDuplicate: boolean; attempts: number }[]>`
+  return db.$queryRaw<
+    {
+      id: string;
+      message: string;
+      buttons: InlineButton[][] | null;
+      possibleDuplicate: boolean;
+      attempts: number;
+    }[]
+  >`
     UPDATE notifications n
        SET "deliveryStatus" = 'SENDING', "lockedUntil" = ${leaseUntil}, attempts = n.attempts + 1, "updatedAt" = ${now}
      WHERE n.id IN (
@@ -46,7 +63,7 @@ async function claim(db: Db, now: Date, limit: number, ids?: string[]) {
         ORDER BY "createdAt"
         LIMIT ${limit}
         FOR UPDATE SKIP LOCKED)
-    RETURNING n.id, n.message, n."possibleDuplicate", n.attempts`;
+    RETURNING n.id, n.message, n.buttons, n."possibleDuplicate", n.attempts`;
 }
 
 export interface DispatchResult {
@@ -63,7 +80,7 @@ export async function dispatchOutbox(
   const now = opts.now ?? (() => new Date());
   const sleep = opts.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
   const result: DispatchResult = { sent: 0, failed: 0, retried: 0, skippedNoConfig: false };
-  const chatId = await resolveChatId(deps.db, deps.envChatId);
+  let chatId = await resolveChatId(deps.db, deps.envChatId);
   if (!deps.telegram || !chatId) {
     // Leave rows PENDING: they are delivered once Telegram is configured (visible in the dashboard).
     result.skippedNoConfig = true;
@@ -81,7 +98,18 @@ export async function dispatchOutbox(
     if (i > 0) await sleep(OUTBOX.spacingMs);
     try {
       const text = row.possibleDuplicate ? POSSIBLE_DUPLICATE_PREFIX + row.message : row.message;
-      const { messageId } = await deps.telegram.sendMessage(chatId, text);
+      let sent: { messageId: number };
+      try {
+        sent = await deps.telegram.sendMessage(chatId, text, row.buttons);
+      } catch (e) {
+        // A group upgraded to a supergroup gets a new id: remember it and retry once.
+        if (!(e instanceof TelegramError) || !e.migrateToChatId) throw e;
+        chatId = e.migrateToChatId;
+        await saveChatId(deps.db, chatId);
+        deps.log.warn('telegram group migrated to a supergroup; chat id updated');
+        sent = await deps.telegram.sendMessage(chatId, text, row.buttons);
+      }
+      const { messageId } = sent;
       await deps.db.notification.update({
         where: { id: row.id },
         data: {

@@ -113,6 +113,13 @@ controls. Raja inventory is covered by MrBilit and Ghasedak24. Re-evaluate if Ra
 `robots.txt` disallows `/api/` (the browser's API proxy), a 429 sends clients to a CAPTCHA page, and the train
 search body could not be verified (HTTP 500 `Err0000001`). Not integrated; ask Flytoday for API access.
 
+## Train wagon layout
+
+`TicketOption.isCompartment` (کوپه‌ای = `true`, سالنی/اتوبوسی = `false`, unknown = `null`) comes from Alibaba
+`isCompartment`, MrBilit `classes[].isCompartment` and Ghasedak24 `iscompartment` (all three set
+`capabilities.reportsWagonType`). With the filter "فقط کوپه‌ای" an option with an unknown layout is **excluded**, so
+the user is never alerted about a wagon that might not be a compartment.
+
 ## Location codes
 
 `packages/providers/src/codes.ts` maps the 25-city catalog (`packages/contracts/src/cities.ts`) to each provider's

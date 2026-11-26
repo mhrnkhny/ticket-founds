@@ -1,16 +1,16 @@
 {
- "result": {
-  "firstNextAvailableDate": null,
-  "firstNextAvailablePrice": 0.0,
-  "routeAvailability": "TemporarilyUnavailable",
-  "state": false,
-  "availableList": []
- },
- "targetUrl": null,
- "success": true,
- "error": null,
- "unauthorizedRequest": false,
- "__wrapped": true,
- "__traceId": null,
- "_note": "requestDate=2027-03-01 -> routeAvailability TemporarilyUnavailable (UI: closed by provider / no bus for this date)"
+  "result": {
+    "firstNextAvailableDate": null,
+    "firstNextAvailablePrice": 0.0,
+    "routeAvailability": "TemporarilyUnavailable",
+    "state": false,
+    "availableList": []
+  },
+  "targetUrl": null,
+  "success": true,
+  "error": null,
+  "unauthorizedRequest": false,
+  "__wrapped": true,
+  "__traceId": null,
+  "_note": "requestDate=2027-03-01 -> routeAvailability TemporarilyUnavailable (UI: closed by provider / no bus for this date)"
 }

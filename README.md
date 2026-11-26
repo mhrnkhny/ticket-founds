@@ -28,7 +28,8 @@ and `PROVIDER_ERROR`. An error or an empty result is never treated as sold out.
   | Flytoday   |  ⛔   |   ⛔   | ⛔  | Not integrated (robots.txt disallows its API) |
 
 - **Availability engine**: per-option passenger matching (adults + children need seats, infants don't), filters
-  (price, departure time window, train compartment where the provider reports it), second verification search
+  (price, departure time window, train wagon layout — compartment/open seating — and gender compartment where the
+  provider reports it), second verification search
   before alerting, stale-result marking.
 - **Worker** (standalone TypeScript): one-shot (GitHub Actions), continuous (local), manual and cleanup modes;
   due-time scheduling, lease locks in PostgreSQL, bounded concurrency, per-provider rate limits, timeouts,
@@ -115,9 +116,15 @@ Free awake around the clock (~180 of its 100 CU-hours a month); see [docs/WORKER
 ## Telegram
 
 1. Talk to [@BotFather](https://t.me/BotFather) → `/newbot` → copy the token into `TELEGRAM_BOT_TOKEN`.
-2. Send any message to your bot, then open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy
-   `message.chat.id` (or add the bot to a channel/group and use its id).
-3. Set `TELEGRAM_CHAT_ID` (or set the chat id in **Settings**) and press **ارسال پیام آزمایشی**.
+2. **Private chat:** send any message to your bot. **Group:** add the bot to the group (no admin rights needed to
+   post). **Channel:** add the bot as an administrator.
+3. Dashboard → **تنظیمات** → **یافتن گفتگوها** lists the chats the bot saw in the last ~24 h → **انتخاب**.
+   (Or set `TELEGRAM_CHAT_ID` / type the id; group ids are negative, e.g. `-100…`.)
+4. **ارسال پیام آزمایشی** to confirm. If a group is later upgraded to a supergroup, the new id is picked up
+   automatically on the next send.
+
+Alerts are Persian-only (Persian digits and Jalali dates, no Latin fragments that would scramble right-to-left
+text), list up to four matching options, and carry a **🛒 خرید از …** button that opens the provider's search page.
 
 ## Documentation
 

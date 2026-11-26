@@ -18,6 +18,7 @@ function blocked(
       reportsSeatCount: false,
       reportsPrice: false,
       reportsTrainCompartment: false,
+      reportsWagonType: false,
       reportsSalesNotOpened: false,
       minRequestIntervalMs: 60_000,
       timeoutMs: 10_000,

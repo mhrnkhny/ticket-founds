@@ -1,7 +1,7 @@
 'use client';
 
 import { type AppSettings, CHECK_INTERVALS, appSettingsSchema, telegramSettingsSchema } from '@tm/contracts';
-import { CheckCircle2, Loader2, Send, XCircle } from 'lucide-react';
+import { CheckCircle2, Loader2, Search, Send, Users, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -67,6 +67,17 @@ export function TelegramSettings({
           </div>
           {error && <p className="text-xs text-destructive">{error}</p>}
         </form>
+        <GroupPicker
+          disabled={!tokenConfigured}
+          onPick={(id) => {
+            setValue(id);
+            void run(
+              'save',
+              () => api('/api/v1/settings/telegram', { method: 'PUT', body: { chatId: id } }),
+              'گفتگو انتخاب شد',
+            );
+          }}
+        />
         <Button
           variant="outline"
           disabled={!!pending || !tokenConfigured}
@@ -78,6 +89,76 @@ export function TelegramSettings({
         </Button>
       </CardContent>
     </Card>
+  );
+}
+
+interface Chat {
+  id: string;
+  title: string;
+  type: 'private' | 'group' | 'supergroup' | 'channel';
+}
+const CHAT_TYPE: Record<Chat['type'], string> = {
+  private: 'شخصی',
+  group: 'گروه',
+  supergroup: 'سوپرگروه',
+  channel: 'کانال',
+};
+
+/** Lists chats the bot recently saw so a group can be chosen without hunting for its numeric id. */
+function GroupPicker({ disabled, onPick }: { disabled: boolean; onPick: (id: string) => void }) {
+  const [chats, setChats] = useState<Chat[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  return (
+    <div className="space-y-3 rounded-lg border border-dashed p-3">
+      <p className="flex items-center gap-2 text-sm font-medium">
+        <Users className="size-4" /> ارسال به گروه
+      </p>
+      <ol className="list-inside list-decimal space-y-1 text-xs text-muted-foreground">
+        <li>ربات را به گروه اضافه کنید (Add member).</li>
+        <li>دکمه‌ی «یافتن گفتگوها» را بزنید و گروه را انتخاب کنید.</li>
+        <li>با «ارسال پیام آزمایشی» بررسی کنید که پیام در گروه می‌رسد.</li>
+      </ol>
+      <Button
+        type="button"
+        variant="secondary"
+        size="sm"
+        disabled={disabled || loading}
+        onClick={async () => {
+          setLoading(true);
+          try {
+            setChats(await api<Chat[]>('/api/v1/telegram/chats'));
+          } catch (e) {
+            toast.error(e instanceof Error ? e.message : 'خطا');
+          } finally {
+            setLoading(false);
+          }
+        }}
+      >
+        {loading ? <Loader2 className="animate-spin" /> : <Search />} یافتن گفتگوها
+      </Button>
+      {chats && chats.length === 0 && (
+        <p className="text-xs text-muted-foreground">
+          گفتگویی پیدا نشد. ربات را به گروه اضافه کنید (یا در گروه پیامی بفرستید) و دوباره امتحان کنید.
+        </p>
+      )}
+      {chats && chats.length > 0 && (
+        <ul className="divide-y rounded-md border text-sm">
+          {chats.map((c) => (
+            <li key={c.id} className="flex items-center justify-between gap-2 p-2">
+              <span className="min-w-0">
+                <span className="block truncate font-medium">{c.title}</span>
+                <span className="text-xs text-muted-foreground">
+                  {CHAT_TYPE[c.type]} · <span className="ltr">{c.id}</span>
+                </span>
+              </span>
+              <Button type="button" size="sm" variant="outline" onClick={() => onPick(c.id)}>
+                انتخاب
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 

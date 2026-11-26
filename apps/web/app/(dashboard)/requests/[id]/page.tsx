@@ -42,6 +42,7 @@ interface StoredOption {
   price: { amount: number } | null;
   match: string;
   bookingUrl: string | null;
+  isCompartment?: boolean | null;
 }
 
 const MATCH: Record<string, string> = {
@@ -63,7 +64,11 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
     f.priceMax !== undefined && `تا ${(f.priceMax / 10).toLocaleString('fa-IR')} تومان`,
     f.departureTimeFrom && `حرکت از ${f.departureTimeFrom}`,
     f.departureTimeTo && `تا ${f.departureTimeTo}`,
-    f.trainCompartment && f.trainCompartment !== 'ANY' && `کوپه: ${f.trainCompartment}`,
+    f.trainWagon === 'COMPARTMENT' && 'فقط کوپه‌ای',
+    f.trainWagon === 'SALON' && 'فقط سالنی',
+    f.trainCompartment &&
+      f.trainCompartment !== 'ANY' &&
+      `جنسیت: ${{ FAMILY: 'عادی/خانوادگی', MEN: 'آقایان', WOMEN: 'بانوان' }[f.trainCompartment]}`,
   ].filter(Boolean);
   const latestByTarget = new Map<string, (typeof snapshots)[number]>();
   for (const s of snapshots) if (!latestByTarget.has(s.targetId)) latestByTarget.set(s.targetId, s);
@@ -161,9 +166,18 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
                             <span className="font-medium">
                               {[o.carrier, o.serviceNumber].filter(Boolean).join(' ') || '—'}
                             </span>
-                            {o.description && (
+                            {(o.description || typeof o.isCompartment === 'boolean') && (
                               <span className="block truncate text-xs text-muted-foreground">
-                                {o.description}
+                                {[
+                                  o.isCompartment === true
+                                    ? 'کوپه‌ای'
+                                    : o.isCompartment === false
+                                      ? 'سالنی'
+                                      : null,
+                                  o.description,
+                                ]
+                                  .filter(Boolean)
+                                  .join(' · ')}
                               </span>
                             )}
                           </span>

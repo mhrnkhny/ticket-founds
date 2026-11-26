@@ -1,15 +1,17 @@
 import {
-  AVAILABILITY_LABELS,
   type AvailabilityStatus,
   type PassengerConfiguration,
   TRANSPORT_LABELS,
   type TransportType,
   cityName,
-  formatFaDate,
-  formatFaDateTime,
+  formatFaDateLong,
   formatToman,
   requiredSeats,
+  tehranDate,
+  tehranTime,
+  toFaDigits,
 } from '@tm/contracts';
+import type { InlineButton } from './telegram';
 
 export function escapeHtml(s: string): string {
   return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -20,7 +22,8 @@ const MAX_LEN = 4000;
 const clip = (s: string) => (s.length > MAX_LEN ? `${s.slice(0, MAX_LEN - 1)}…` : s);
 
 export interface AvailabilityMessageInput {
-  title: string;
+  /** Shown only when the user gave the request their own title. */
+  customTitle: string | null;
   transportType: TransportType;
   origin: string;
   destination: string;
@@ -38,56 +41,82 @@ export interface AvailabilityMessageInput {
     availableSeats: number | null;
     seatsIsLowerBound: boolean;
     price: { amount: number } | null;
+    isCompartment?: boolean | null;
   }[];
-  bookingUrl: string | null;
   observedAt: string;
   verified: boolean;
   isTestData: boolean;
 }
 
 const fa = (n: number) => n.toLocaleString('fa-IR');
+/** First-strong isolate: keeps Latin fragments (airline codes, names) from scrambling the RTL line. */
+const isolate = (s: string) => (/[A-Za-z]/.test(s) ? `\u2068${s}\u2069` : s);
+/** Provider text, cleaned for display: Persian digits, single spaces, HTML-escaped, bidi-isolated. */
+const text = (s: string) => isolate(escapeHtml(toFaDigits(s.replace(/\s+/g, ' ').trim())));
+
+const ICON: Record<TransportType, string> = { TRAIN: '🚆', FLIGHT: '✈️', BUS: '🚌' };
+const SERVICE: Record<TransportType, string> = { TRAIN: 'قطار', FLIGHT: 'پرواز', BUS: '' };
+
+function optionLines(t: TransportType, o: AvailabilityMessageInput['options'][number]): string[] {
+  const head = [
+    SERVICE[t] && o.serviceNumber ? `${SERVICE[t]} ${text(o.serviceNumber)}` : null,
+    o.carrier ? text(o.carrier) : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  // Only facts the provider confirmed are shown.
+  const facts = [
+    o.departureTime ? `⏰ ${toFaDigits(tehranTime(new Date(o.departureTime)))}` : null,
+    o.availableSeats !== null ? `💺 ${fa(o.availableSeats)}${o.seatsIsLowerBound ? '+' : ''} صندلی` : null,
+    o.price ? `💰 ${formatToman(o.price.amount)}` : null,
+  ].filter(Boolean);
+  const wagon = o.isCompartment === true ? 'کوپه‌ای' : o.isCompartment === false ? 'سالنی' : null;
+  const detail = [wagon, o.description ? text(o.description.slice(0, 80)) : null].filter(Boolean).join(' · ');
+  return [
+    `${ICON[t]} <b>${head || 'گزینه'}</b>`,
+    ...(facts.length ? [facts.join('  ·  ')] : []),
+    ...(detail ? [`<i>${detail}</i>`] : []),
+  ];
+}
 
 export function formatAvailabilityMessage(m: AvailabilityMessageInput): string {
   const full = m.status === 'AVAILABLE';
+  const seats = requiredSeats(m.passengers);
   const lines: string[] = [];
-  if (m.isTestData) lines.push('⚠️ <b>داده آزمایشی — بلیط واقعی نیست</b>', '');
-  lines.push(full ? '🎫 <b>Ticket Monitor — ظرفیت پیدا شد</b>' : '🟡 <b>Ticket Monitor — ظرفیت ناقص</b>', '');
-  lines.push(`<b>${escapeHtml(m.title)}</b>`);
-  lines.push(`نوع سفر: ${TRANSPORT_LABELS[m.transportType]}${m.leg === 'RETURN' ? ' (برگشت)' : ''}`);
-  lines.push(`مسیر: ${escapeHtml(cityName(m.origin))} ← ${escapeHtml(cityName(m.destination))}`);
-  lines.push(`تاریخ: ${formatFaDate(m.date)} (${m.date})`);
-  lines.push('');
+  if (m.isTestData) lines.push('🧪 <b>داده آزمایشی — بلیط واقعی نیست</b>', '');
+  lines.push(full ? '🎫 <b>ظرفیت پیدا شد</b>' : '🟡 <b>ظرفیت ناقص</b>');
   lines.push(
-    `مسافران درخواستی: ${fa(requiredSeats(m.passengers))}${m.passengers.infants ? ` + ${fa(m.passengers.infants)} نوزاد` : ''}`,
+    `<b>${TRANSPORT_LABELS[m.transportType]} ${escapeHtml(cityName(m.origin))} ← ${escapeHtml(cityName(m.destination))}</b>${m.leg === 'RETURN' ? ' (برگشت)' : ''}`,
   );
-  lines.push(`ارائه‌دهنده: ${escapeHtml(m.providerName)}`);
-  lines.push(`وضعیت: ${AVAILABILITY_LABELS[m.status]}`);
+  if (m.customTitle) lines.push(`📌 ${text(m.customTitle)}`);
   lines.push('');
-  for (const o of m.options.slice(0, 5)) {
-    const parts: string[] = [];
-    const name = [o.carrier, o.serviceNumber].filter(Boolean).join(' ');
-    if (name) parts.push(`<b>${escapeHtml(name)}</b>`);
-    // Only facts the provider confirmed are shown.
-    if (o.departureTime)
-      parts.push(
-        `حرکت ${formatFaDateTime(o.departureTime)
-          .split(/[,،]\s*/)
-          .pop()}`,
-      );
-    if (o.availableSeats !== null)
-      parts.push(`${fa(o.availableSeats)}${o.seatsIsLowerBound ? '+' : ''} صندلی`);
-    if (o.price) parts.push(formatToman(o.price.amount));
-    lines.push(`• ${parts.join(' | ')}`);
-    if (o.description) lines.push(`  <i>${escapeHtml(o.description.slice(0, 120))}</i>`);
+  lines.push(`📅 ${formatFaDateLong(m.date)}`);
+  lines.push(
+    `👥 ${fa(seats)} مسافر${m.passengers.infants ? ` + ${fa(m.passengers.infants)} نوزاد` : ''}  ·  🏢 ${escapeHtml(m.providerName)}`,
+  );
+  if (!full) {
+    const best = Math.max(0, ...m.options.map((o) => o.availableSeats ?? 0));
+    lines.push(`⚠️ فقط ${fa(best)} صندلی از ${fa(seats)} صندلی موردنیاز`);
   }
-  if (m.options.length > 5) lines.push(`… و ${fa(m.options.length - 5)} گزینه دیگر`);
+  for (const o of m.options.slice(0, 4)) lines.push('', ...optionLines(m.transportType, o));
+  if (m.options.length > 4) lines.push('', `➕ و ${fa(m.options.length - 4)} گزینه‌ی دیگر`);
   lines.push('');
-  if (m.bookingUrl)
-    lines.push(`🔗 <a href="${escapeHtml(m.bookingUrl)}">باز کردن صفحه رزرو ارائه‌دهنده</a>`, '');
-  lines.push(`زمان بررسی: ${formatFaDateTime(m.observedAt)} (${m.observedAt})`);
-  if (m.verified) lines.push('✅ موجودی در بررسی دوم تأیید شد.');
-  lines.push('', '⚠️ موجودی ممکن است تا زمان پرداخت تغییر کند.');
+  const at = toFaDigits(tehranTime(new Date(m.observedAt)));
+  lines.push(m.verified ? `✅ در بررسی دوم تأیید شد — ساعت ${at}` : `🕐 بررسی‌شده در ساعت ${at}`);
+  lines.push('ℹ️ موجودی تا لحظه‌ی پرداخت ممکن است تغییر کند.');
   return clip(lines.join('\n'));
+}
+
+/** One "buy" button per message; Telegram buttons are more reliable to tap than inline links in RTL text. */
+export function availabilityButtons(providerName: string, url: string | null): InlineButton[][] | null {
+  if (!url || !/^https?:\/\//.test(url)) return null;
+  return [[{ text: `🛒 خرید از ${providerName}`, url }]];
+}
+
+/** "سه‌شنبه ۱۷ آذر ۱۴۰۵، ساعت ۱۷:۳۳" for an instant. */
+function faMoment(at: Date | string): string {
+  const d = typeof at === 'string' ? new Date(at) : at;
+  return `${formatFaDateLong(tehranDate(d))}، ساعت ${toFaDigits(tehranTime(d))}`;
 }
 
 export function formatProviderErrorMessage(i: {
@@ -99,14 +128,13 @@ export function formatProviderErrorMessage(i: {
 }): string {
   return clip(
     [
-      '⚠️ <b>Ticket Monitor — خطای ارائه‌دهنده</b>',
+      '⚠️ <b>خطای ارائه‌دهنده</b>',
       '',
-      `درخواست: <b>${escapeHtml(i.title)}</b>`,
-      `ارائه‌دهنده: ${escapeHtml(i.providerName)}`,
-      `تعداد خطای پیاپی: ${fa(i.failures)}`,
-      `خطا: <code>${escapeHtml(i.errorCode)}</code> ${escapeHtml(i.errorMessage.slice(0, 300))}`,
+      `📌 ${text(i.title)}`,
+      `🏢 ${escapeHtml(i.providerName)}  ·  ${fa(i.failures)} خطای پیاپی`,
+      `🔧 <code>${escapeHtml(i.errorCode)}</code>`,
       '',
-      'این به معنای تمام شدن بلیط نیست؛ بررسی‌ها با تأخیر ادامه می‌یابد.',
+      'این به معنای تمام شدن بلیط نیست؛ بررسی‌ها با فاصله‌ی بیشتر ادامه پیدا می‌کنند.',
     ].join('\n'),
   );
 }
@@ -114,10 +142,10 @@ export function formatProviderErrorMessage(i: {
 export function formatWorkerHealthMessage(i: { gapMinutes: number; lastRunAt: string | null }): string {
   return clip(
     [
-      '🩺 <b>Ticket Monitor — وضعیت ورکر</b>',
+      '🩺 <b>وضعیت ورکر</b>',
       '',
       `اجرای زمان‌بندی‌شده پس از ${fa(i.gapMinutes)} دقیقه وقفه از سر گرفته شد.`,
-      i.lastRunAt ? `آخرین اجرای قبلی: ${formatFaDateTime(i.lastRunAt)}` : '',
+      i.lastRunAt ? `آخرین اجرای قبلی: ${faMoment(i.lastRunAt)}` : '',
       'بررسی‌های عقب‌افتاده در همین اجرا انجام می‌شوند.',
     ]
       .filter(Boolean)
@@ -126,7 +154,7 @@ export function formatWorkerHealthMessage(i: { gapMinutes: number; lastRunAt: st
 }
 
 export function formatTestMessage(at: Date): string {
-  return `✅ <b>Ticket Monitor</b>\nاتصال ربات تلگرام برقرار است.\n${formatFaDateTime(at)}`;
+  return `✅ <b>اتصال ربات تلگرام برقرار است</b>\nهشدارهای پایش بلیط به این گفتگو ارسال می‌شوند.\n🕐 ${faMoment(at)}`;
 }
 
 export const POSSIBLE_DUPLICATE_PREFIX = '🔁 <i>(ممکن است این پیام تکراری باشد)</i>\n';

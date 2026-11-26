@@ -58,10 +58,7 @@
       "description": "###########",
       "unmaskedDescription": null,
       "fromDatabase": false,
-      "intermediateDestinations": [
-        "سبزوار",
-        "نیشابور"
-      ],
+      "intermediateDestinations": ["سبزوار", "نیشابور"],
       "penaltyText": "شرایط کنسلی آنلاین و استرداد وجه (در صورت عدم چاپ فیزیکی بلیط):\nتا یک ساعت پیش از حرکت: 10٪ جریمه\nاز یک ساعت مانده به حرکت به بعد: 50٪ جریمه",
       "customOrder": 3,
       "reservable": true,
@@ -144,20 +141,14 @@
       "description": "###########",
       "unmaskedDescription": null,
       "fromDatabase": false,
-      "intermediateDestinations": [
-        "نیشابور",
-        "سبزوار"
-      ],
+      "intermediateDestinations": ["نیشابور", "سبزوار"],
       "penaltyText": "شرایط کنسلی آنلاین و استرداد وجه (در صورت عدم چاپ فیزیکی بلیط):\nتا یک ساعت پیش از حرکت: 10٪ جریمه\nاز یک ساعت مانده به حرکت به بعد: 50٪ جریمه",
       "customOrder": 3,
       "reservable": true,
       "autoReservable": true,
       "isCar": false,
       "shortTitle": "",
-      "features": [
-        "تخت شو",
-        "شارژر اختصاصی"
-      ],
+      "features": ["تخت شو", "شارژر اختصاصی"],
       "busTypeClass": 0,
       "needsNationalCode": false,
       "needsSinglePerson": true,

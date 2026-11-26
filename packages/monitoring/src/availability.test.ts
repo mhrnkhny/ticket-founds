@@ -22,6 +22,7 @@ const opt = (seats: number | null, o: Partial<TicketOption> = {}): TicketOption 
   soldOut: seats === 0,
   price: { amount: 10_000_000, currency: 'IRR' },
   compartment: null,
+  isCompartment: null,
   bookingUrl: null,
   ...o,
 });
@@ -110,6 +111,13 @@ describe('filters', () => {
   it('applies the departure time window in Tehran time', () => {
     expect(passesFilters(opt(1), { departureTimeFrom: '07:00', departureTimeTo: '08:00' })).toBe(true);
     expect(passesFilters(opt(1), { departureTimeFrom: '08:00' })).toBe(false);
+  });
+  it('wagon layout: "only compartments" never matches unknown or open-seat wagons', () => {
+    expect(passesFilters(opt(1, { isCompartment: true }), { trainWagon: 'COMPARTMENT' })).toBe(true);
+    expect(passesFilters(opt(1, { isCompartment: false }), { trainWagon: 'COMPARTMENT' })).toBe(false);
+    expect(passesFilters(opt(1, { isCompartment: null }), { trainWagon: 'COMPARTMENT' })).toBe(false);
+    expect(passesFilters(opt(1, { isCompartment: false }), { trainWagon: 'SALON' })).toBe(true);
+    expect(passesFilters(opt(1, { isCompartment: null }), { trainWagon: 'ANY' })).toBe(true);
   });
   it('applies compartment only when the provider reported it', () => {
     expect(passesFilters(opt(1, { compartment: 'MEN' }), { trainCompartment: 'WOMEN' })).toBe(false);

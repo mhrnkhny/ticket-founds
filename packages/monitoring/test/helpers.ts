@@ -52,6 +52,7 @@ export function stubProvider(slug: string, fn: SearchFn, opts: Partial<TicketPro
       reportsSeatCount: true,
       reportsPrice: true,
       reportsTrainCompartment: false,
+      reportsWagonType: true,
       reportsSalesNotOpened: true,
       minRequestIntervalMs: 0,
       timeoutMs: 2_000,
@@ -85,6 +86,7 @@ export function option(seats: number | null, extra: Partial<TicketOption> = {}):
     soldOut: seats === 0,
     price: { amount: 9_150_500, currency: 'IRR' },
     compartment: null,
+    isCompartment: false,
     bookingUrl: 'https://example.invalid/book',
     ...extra,
   };
@@ -130,16 +132,17 @@ export async function seedRequest(
 
 /** Records Telegram calls; behaviour scripted per call. */
 export function fakeTelegram(behaviour: (n: number) => 'ok' | Error = () => 'ok') {
-  const sent: { chatId: string; html: string }[] = [];
+  const sent: { chatId: string; html: string; buttons: unknown }[] = [];
   let n = 0;
   const client: TelegramClient = {
     getMe: async () => ({ id: 1, username: 'test_bot' }),
-    async sendMessage(chatId, html) {
+    async sendMessage(chatId, html, buttons) {
       const b = behaviour(++n);
       if (b instanceof Error) throw b;
-      sent.push({ chatId, html });
+      sent.push({ chatId, html, buttons: buttons ?? null });
       return { messageId: n };
     },
+    recentChats: async () => [],
   };
   return { client, sent };
 }

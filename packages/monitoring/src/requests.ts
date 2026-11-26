@@ -6,6 +6,7 @@ import {
   cityName,
   createMonitoringRequestSchema,
   endOfTehranDay,
+  formatFaDate,
 } from '@tm/contracts';
 import type { Db, MonitoringProvider, MonitoringRequest, Provider, TripLeg } from '@tm/database';
 import { type ProviderRegistry, supportsRoute } from '@tm/providers';
@@ -50,13 +51,33 @@ async function resolveProviders(
         path: ['filters', 'trainCompartment'],
         message: `${name} نوع کوپه (جنسیت) را گزارش نمی‌کند؛ این فیلتر برای آن قابل اعمال نیست`,
       });
+    else if (r.filters.trainWagon && r.filters.trainWagon !== 'ANY' && !adapter.capabilities.reportsWagonType)
+      issues.push({
+        path: ['filters', 'trainWagon'],
+        message: `${name} نوع واگن (کوپه‌ای/سالنی) را گزارش نمی‌کند`,
+      });
   }
   if (issues.length) fail(issues);
   return rows;
 }
 
-function defaultTitle(r: CreateMonitoringRequest) {
-  return `${TRANSPORT_LABELS[r.transportType]} ${cityName(r.origin)} ← ${cityName(r.destination)} ${r.departureDate}`;
+function defaultTitle(
+  r: Pick<CreateMonitoringRequest, 'transportType' | 'origin' | 'destination' | 'departureDate'>,
+) {
+  return `${TRANSPORT_LABELS[r.transportType]} ${cityName(r.origin)} ← ${cityName(r.destination)} · ${formatFaDate(r.departureDate)}`;
+}
+
+/** True when the title was generated (current or pre-2026-11-26 format), i.e. the user did not write one. */
+export function isAutoTitle(r: {
+  title: string;
+  transportType: CreateMonitoringRequest['transportType'];
+  origin: string;
+  destination: string;
+  departureDate: Date;
+}): boolean {
+  const date = r.departureDate.toISOString().slice(0, 10);
+  const legacy = `${TRANSPORT_LABELS[r.transportType]} ${cityName(r.origin)} ← ${cityName(r.destination)} ${date}`;
+  return r.title === legacy || r.title === defaultTitle({ ...r, departureDate: date });
 }
 
 const legsOf = (r: { returnDate?: string | null | undefined }): TripLeg[] =>

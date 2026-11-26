@@ -1,19 +1,19 @@
 {
- "result": {
-  "departing": [],
-  "returning": [],
-  "departingPreBuy": null,
-  "isCompleted": true,
-  "departRouteRequestId": 0,
-  "departingAlternativeRoute": false,
-  "returnRouteRequestId": 0,
-  "returnAlternativeRoute": false
- },
- "targetUrl": null,
- "success": true,
- "error": null,
- "unauthorizedRequest": false,
- "__wrapped": true,
- "__traceId": null,
- "_note": "THR->MHD 2027-03-01 (also identical for 2026-12-26): not on sale yet -> empty departing, isCompleted=true"
+  "result": {
+    "departing": [],
+    "returning": [],
+    "departingPreBuy": null,
+    "isCompleted": true,
+    "departRouteRequestId": 0,
+    "departingAlternativeRoute": false,
+    "returnRouteRequestId": 0,
+    "returnAlternativeRoute": false
+  },
+  "targetUrl": null,
+  "success": true,
+  "error": null,
+  "unauthorizedRequest": false,
+  "__wrapped": true,
+  "__traceId": null,
+  "_note": "THR->MHD 2027-03-01 (also identical for 2026-12-26): not on sale yet -> empty departing, isCompleted=true"
 }

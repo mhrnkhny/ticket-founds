@@ -46,6 +46,7 @@ export default async function EditRequestPage({ params }: { params: Promise<{ id
           departureTimeFrom: f.departureTimeFrom ?? '',
           departureTimeTo: f.departureTimeTo ?? '',
           trainCompartment: f.trainCompartment ?? 'ANY',
+          trainWagon: f.trainWagon ?? 'ANY',
           notifyPartial: r.notifyPartial,
           partialMinSeats: r.partialMinSeats,
           notifyProviderErrors: r.notifyProviderErrors,

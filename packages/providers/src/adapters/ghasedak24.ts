@@ -66,6 +66,8 @@ export function parseGhasedakTrain(body: unknown, bookingUrl: string, compartmen
     // Ghasedak24 prices are in Toman.
     price: positiveOrNull(t.cost) ? { amount: t.cost! * 10, currency: 'IRR' } : null,
     compartment: COMPARTMENT[compartmentType] ?? null,
+    isCompartment:
+      t.iscompartment === undefined || t.iscompartment === null ? null : Boolean(Number(t.iscompartment)),
     bookingUrl,
   }));
   return {
@@ -92,6 +94,7 @@ export const ghasedak24Provider: TicketProvider = {
     reportsSeatCount: true,
     reportsPrice: true,
     reportsTrainCompartment: true,
+    reportsWagonType: true, // iscompartment 0/1
     reportsSalesNotOpened: false,
     minRequestIntervalMs: 2000,
     timeoutMs: 30_000,

@@ -89,6 +89,7 @@ export function parseAlibabaTrain(
       soldOut: t.seat <= 0,
       price: positiveOrNull(t.cost) ? { amount: t.cost!, currency: 'IRR' } : null,
       compartment: null, // Alibaba does not expose gender-specific compartments
+      isCompartment: t.isCompartment ?? null,
       bookingUrl,
     };
   });
@@ -143,6 +144,7 @@ export function parseAlibabaFlight(
         soldOut,
         price: positiveOrNull(f.priceAdult) ? { amount: f.priceAdult!, currency: 'IRR' } : null,
         compartment: null,
+        isCompartment: null,
         bookingUrl,
       };
     });
@@ -187,6 +189,7 @@ export function parseAlibabaBus(body: unknown, bookingUrl: string): Omit<Provide
     soldOut: b.availableSeats === 0,
     price: positiveOrNull(b.price) ? { amount: Math.round(b.price!), currency: 'IRR' } : null,
     compartment: null,
+    isCompartment: null,
     bookingUrl,
   }));
   // "TemporarilyUnavailable" with no buses is how Alibaba shows a date whose sales are closed / not open.
@@ -310,6 +313,7 @@ export const alibabaProvider: TicketProvider = {
     reportsSeatCount: true,
     reportsPrice: true,
     reportsTrainCompartment: false,
+    reportsWagonType: true, // train: isCompartment
     reportsSalesNotOpened: true, // bus only
     minRequestIntervalMs: 1500,
     timeoutMs: 30_000,

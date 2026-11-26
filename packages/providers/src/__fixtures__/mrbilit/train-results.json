@@ -12,10 +12,7 @@
       "provider": 1,
       "providerName": "رجا",
       "corporationID": 1,
-      "corporationIds": [
-        1,
-        12
-      ],
+      "corporationIds": [1, 12],
       "corporationName": "رجا",
       "weekday": "سه‌شنبه",
       "dateString": "17 آذر",
@@ -204,10 +201,7 @@
       "provider": 1,
       "providerName": "رجا",
       "corporationID": 1,
-      "corporationIds": [
-        1,
-        12
-      ],
+      "corporationIds": [1, 12],
       "corporationName": "رجا",
       "weekday": "سه‌شنبه",
       "dateString": "17 آذر",
@@ -227,9 +221,7 @@
               "shortTitle": "پردیس",
               "compartmentType": "اتوبوسی",
               "class": "چهار ستاره",
-              "features": [
-                "سالنی"
-              ],
+              "features": ["سالنی"],
               "airConditioning": true,
               "media": false,
               "isCompartment": false,
@@ -318,10 +310,7 @@
       "provider": 3,
       "providerName": "رجا",
       "corporationID": 10,
-      "corporationIds": [
-        10,
-        21
-      ],
+      "corporationIds": [10, 21],
       "corporationName": "ریل سیر کوثر",
       "weekday": "سه‌شنبه",
       "dateString": "17 آذر",
@@ -341,10 +330,7 @@
               "shortTitle": "زمرد",
               "compartmentType": "کوپه 4 نفره",
               "class": "پنج ستاره",
-              "features": [
-                "پذیرایی",
-                "شام"
-              ],
+              "features": ["پذیرایی", "شام"],
               "airConditioning": true,
               "media": true,
               "isCompartment": true,
@@ -427,25 +413,17 @@
       {
         "id": 10,
         "name": "ریل سیر کوثر",
-        "ids": [
-          10,
-          21
-        ]
+        "ids": [10, 21]
       },
       {
         "id": 1,
         "name": "رجا",
-        "ids": [
-          1,
-          12
-        ]
+        "ids": [1, 12]
       },
       {
         "id": 2,
         "name": "بن ریل",
-        "ids": [
-          2
-        ]
+        "ids": [2]
       }
     ],
     "minPrice": 9150500,

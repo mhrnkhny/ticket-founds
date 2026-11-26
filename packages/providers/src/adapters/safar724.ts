@@ -84,6 +84,7 @@ export function parseSafar724Bus(
         soldOut: b.availableSeatCount === 0,
         price: positiveOrNull(b.price) ? { amount: b.price!, currency: 'IRR' } : null,
         compartment: null,
+        isCompartment: null,
         bookingUrl,
       };
     });
@@ -111,6 +112,7 @@ export const safar724Provider: TicketProvider = {
     reportsSeatCount: true,
     reportsPrice: true,
     reportsTrainCompartment: false,
+    reportsWagonType: false,
     reportsSalesNotOpened: true,
     minRequestIntervalMs: 2000,
     timeoutMs: 30_000,

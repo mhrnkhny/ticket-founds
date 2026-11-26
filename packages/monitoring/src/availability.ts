@@ -74,6 +74,9 @@ export function passesFilters(option: TicketOption, f: SearchFilters): boolean {
   ) {
     if (option.compartment !== f.trainCompartment) return false;
   }
+  // "Only compartments" must not match an option whose layout is unknown.
+  if (f.trainWagon === 'COMPARTMENT' && option.isCompartment !== true) return false;
+  if (f.trainWagon === 'SALON' && option.isCompartment !== false) return false;
   return true;
 }
 

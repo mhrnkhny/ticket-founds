@@ -10,7 +10,7 @@
 `TEST_DATABASE_URL` must point to a separate database (the Docker init script creates `ticket_monitor_test`);
 the suites refuse to run against `DATABASE_URL` and they wipe the test database.
 
-## What is covered (last run: 83 unit, 26 integration, 10 E2E — all passing)
+## What is covered (last run: 88 unit, 29 integration, 11 E2E — all passing)
 
 **Unit**
 
@@ -36,7 +36,9 @@ the suites refuse to run against `DATABASE_URL` and they wipe the test database.
 - Due selection oldest-first with bounded batch; lease claim with 8 concurrent claimers; two overlapping cycles
   check each target exactly once; stale run/lease/outbox recovery; worker-gap alert and scheduled-slot/delay;
   expiry; manual check of a not-yet-due target.
-- Outbox: delivered / retried / permanently failed; Telegram not configured; crash mid-send → resent once marked as
+- Wagon filter (only compartments ignores open-seat wagons; rejected for providers that don't report it); buy
+  button sent with the alert.
+- Outbox: delivered / retried / permanently failed; group upgraded to supergroup → new id saved and resent; Telegram not configured; crash mid-send → resent once marked as
   a possible duplicate; concurrent dispatchers never double-send; duplicate enqueue is a no-op.
 - Retention removes old rows but keeps current target state; runs at most once a day.
 
@@ -44,7 +46,8 @@ the suites refuse to run against `DATABASE_URL` and they wipe the test database.
 
 - Unauthenticated redirect; `/setup` rejects a wrong secret, creates the admin, then closes; wrong password; login;
   RTL.
-- Telegram: save chat id, send test message, mock receives it.
+- Telegram: save chat id, send test message (Persian digits only), mock receives it; find a group via `getUpdates`,
+  pick it, the test message goes to the group.
 - Train request with 6 passengers → manual check → PARTIAL + "داده آزمایشی" badge → search history → edit to 4
   passengers → check → AVAILABLE → alert delivered (labelled test data) → notification shown as sent → pause/resume.
 - Flight and bus requests; list filtering; delete.

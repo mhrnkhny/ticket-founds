@@ -61,6 +61,7 @@ export const mrbilitTrainSchema = z.object({
               capacity: z.number().nullish(),
               wagonName: z.string().nullish(),
               compartmentType: z.string().nullish(),
+              isCompartment: z.boolean().nullish(),
               isAvailable: z.boolean().nullish(),
               minPersons: z.number().nullish(),
             }),
@@ -100,6 +101,7 @@ export function parseMrbilitTrain(body: unknown, bookingUrl: string): Result {
           soldOut,
           price: positiveOrNull(c.price) ? { amount: c.price!, currency: 'IRR' as const } : null,
           compartment: SELL_TYPE[p.sellType ?? 0] ?? null,
+          isCompartment: c.isCompartment ?? null,
           bookingUrl,
         };
       }),
@@ -161,6 +163,7 @@ export function parseMrbilitBus(body: unknown, bookingUrl: string): Result {
     soldOut: b.capacity === 0,
     price: positiveOrNull(b.price) ? { amount: b.price!, currency: 'IRR' } : null,
     compartment: null,
+    isCompartment: null,
     bookingUrl,
   }));
   return {
@@ -248,6 +251,7 @@ export function parseMrbilitFlight(body: unknown, bookingUrl: string): Result {
       serviceNumber: String(leg.FlightNumber),
       seatsIsLowerBound: false,
       compartment: null,
+      isCompartment: null,
       bookingUrl,
     };
     const id = `${leg.AirlineCode ?? ''}${leg.FlightNumber}|${leg.DepartureTime}`;
@@ -308,6 +312,7 @@ export const mrbilitProvider: TicketProvider = {
     reportsSeatCount: true,
     reportsPrice: true,
     reportsTrainCompartment: true,
+    reportsWagonType: true, // train: isCompartment per wagon class
     reportsSalesNotOpened: true, // train only
     minRequestIntervalMs: 1500,
     timeoutMs: 30_000,

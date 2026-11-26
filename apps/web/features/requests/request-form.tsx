@@ -31,6 +31,7 @@ export interface ProviderChoice {
   transportTypes: TransportType[];
   supportedCities: Partial<Record<TransportType, string[]>>;
   reportsTrainCompartment: boolean;
+  reportsWagonType: boolean;
 }
 
 export interface FormValues {
@@ -51,6 +52,7 @@ export interface FormValues {
   departureTimeFrom: string;
   departureTimeTo: string;
   trainCompartment: 'ANY' | 'FAMILY' | 'MEN' | 'WOMEN';
+  trainWagon: 'ANY' | 'COMPARTMENT' | 'SALON';
   notifyPartial: boolean;
   partialMinSeats: number;
   notifyProviderErrors: boolean;
@@ -80,6 +82,7 @@ function toPayload(v: FormValues) {
       departureTimeTo: v.departureTimeTo || undefined,
       trainCompartment:
         v.transportType === 'TRAIN' && v.trainCompartment !== 'ANY' ? v.trainCompartment : undefined,
+      trainWagon: v.transportType === 'TRAIN' && v.trainWagon !== 'ANY' ? v.trainWagon : undefined,
     },
     notifications: {
       notifyPartial: v.notifyPartial,
@@ -138,6 +141,7 @@ export function RequestForm({
     });
   const selected = providerRows.filter((p) => v.providerSlugs?.includes(p.slug));
   const compartmentSupported = selected.length > 0 && selected.every((p) => p.reportsTrainCompartment);
+  const wagonSupported = selected.length > 0 && selected.every((p) => p.reportsWagonType);
   const seats = Number(v.adults || 0) + Number(v.children || 0);
 
   function changeTransport(t: TransportType) {
@@ -151,7 +155,10 @@ export function RequestForm({
         providers.find((p) => p.slug === s)?.transportTypes.includes(t),
       ),
     );
-    if (t !== 'TRAIN') setValue('trainCompartment', 'ANY');
+    if (t !== 'TRAIN') {
+      setValue('trainCompartment', 'ANY');
+      setValue('trainWagon', 'ANY');
+    }
   }
 
   async function onSubmit(values: FormValues) {
@@ -390,6 +397,36 @@ export function RequestForm({
               <Label htmlFor="departureTimeTo">ساعت حرکت تا</Label>
               <Input id="departureTimeTo" type="time" dir="ltr" {...register('departureTimeTo')} />
             </div>
+            {transport === 'TRAIN' && (
+              <div className="space-y-2 sm:col-span-2">
+                <Label htmlFor="trainWagon">نوع واگن</Label>
+                <Controller
+                  control={control}
+                  name="trainWagon"
+                  render={({ field }) => (
+                    <Select
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      dir="rtl"
+                      disabled={!wagonSupported}
+                    >
+                      <SelectTrigger id="trainWagon" className="w-full">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="ANY">فرقی ندارد</SelectItem>
+                        <SelectItem value="COMPARTMENT">فقط کوپه‌ای</SelectItem>
+                        <SelectItem value="SALON">فقط سالنی (اتوبوسی)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
+                <p className="text-xs text-muted-foreground">
+                  با «فقط کوپه‌ای»، قطارهایی که نوع واگنشان مشخص نیست هم کنار گذاشته می‌شوند.
+                </p>
+                <FieldError errors={errors} path="filters.trainWagon" />
+              </div>
+            )}
             {transport === 'TRAIN' && (
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor="trainCompartment">نوع سالن/کوپه (جنسیت)</Label>

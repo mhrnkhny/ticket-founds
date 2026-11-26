@@ -41,6 +41,7 @@ Base: `/api/v1`. All endpoints except `GET /health` require the administrator se
 | `GET /notifications?page&pageSize&requestId&status`             | Notification history.                                                                                                                                       |
 | `POST /notifications/:id/retry`                                 | Re-queue a FAILED notification and try to send it now.                                                                                                      |
 | `GET /system/health`                                            | DB latency, recent worker runs, delays/gaps, provider states, outbox counts, storage report, settings.                                                      |
+| `GET /telegram/chats`                                           | Chats the bot saw in the last ~24 h (`getUpdates`): `[{ id, title, type }]` — used to pick a group.                                                         |
 | `POST /telegram/test`                                           | `getMe` + test message; recorded in history.                                                                                                                |
 | `GET /settings` / `PUT /settings`                               | App settings (defaults, retention, worker-health alerts).                                                                                                   |
 | `PUT /settings/telegram` `{ "chatId": "…" }`                    | Store the chat id (the token stays in env).                                                                                                                 |
@@ -64,6 +65,7 @@ Base: `/api/v1`. All endpoints except `GET /health` require the administrator se
     "departureTimeFrom": "06:00",
     "departureTimeTo": "12:00",
     "trainCompartment": "ANY",
+    "trainWagon": "COMPARTMENT", // ANY | COMPARTMENT | SALON — train only; unknown layout never matches
   }, // FAMILY | MEN | WOMEN only if every provider reports it
   "notifications": { "notifyPartial": true, "partialMinSeats": 4, "notifyProviderErrors": false },
 }
