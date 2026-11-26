@@ -1,0 +1,576 @@
+{
+  "Meta": {
+    "RoutesInfo": [
+      {
+        "Origin": {
+          "PersianTitle": "تهران",
+          "EnglishTitle": "Tehran",
+          "IataCode": "THR",
+          "Latitude": 35.6915,
+          "Longitude": 51.3219,
+          "IsInternational": false,
+          "CityIataCode": "THR"
+        },
+        "Destination": {
+          "PersianTitle": "مشهد",
+          "EnglishTitle": "Mashhad",
+          "IataCode": "MHD",
+          "Latitude": 36.2272,
+          "Longitude": 59.6417,
+          "IsInternational": false,
+          "CityIataCode": "MHD"
+        }
+      }
+    ],
+    "Airlines": [
+      {
+        "IataCode": "IS",
+        "PersianTitle": "سپهران ایر",
+        "EnglishTitle": "Sepehran Air",
+        "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/IS.svg",
+        "Title": null
+      },
+      {
+        "IataCode": "AXV",
+        "PersianTitle": "آوا ایر",
+        "EnglishTitle": "Ava Air",
+        "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/AXV.svg",
+        "Title": null
+      },
+      {
+        "IataCode": "NSN",
+        "PersianTitle": "نسیم ایر",
+        "EnglishTitle": "Nasim Air",
+        "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/NSN.svg",
+        "Title": null
+      }
+    ],
+    "TotalCount": 21,
+    "MinPrice": 110000000,
+    "MaxPrice": 269973000,
+    "ShowIataCodeOnCard": false,
+    "HasPriceFreezeOnRote": true,
+    "RouteNotFound": false,
+    "BaggageInfos": [
+      {
+        "Baggage": 20,
+        "BaggageType": "KG",
+        "Title": "20 کیلوگرم"
+      },
+      {
+        "Baggage": 25,
+        "BaggageType": "KG",
+        "Title": "25 کیلوگرم"
+      },
+      {
+        "Baggage": 15,
+        "BaggageType": "KG",
+        "Title": "15 کیلوگرم"
+      }
+    ],
+    "CabinClasses": [
+      {
+        "ClassOfService": "Economy",
+        "DisplayName": "اکونومی",
+        "Id": 0
+      },
+      {
+        "ClassOfService": "Business",
+        "DisplayName": "بیزینس",
+        "Id": 0
+      }
+    ],
+    "HasHigherPriceCapacityCard": false
+  },
+  "Flights": [
+    {
+      "Id": "21934649",
+      "Score": 0.0,
+      "Prices": [
+        {
+          "Url": null,
+          "UniqueId": "38f4aae9e79a03f2c73049c863e44a626aa65e63ee307ebccf235f8789bafb34",
+          "ProposalId": "W3siVCI6W3siSSI6IjIxOTM0NjQ5IiwiUCI6MSwiRCI6IjIxOTM0NjQ5fEV8MTEwMDAwMDAwfDkzNTAwMDAwfDE0OTAwMDAwfFl8fCIsIkEiOjExMDAwMDAwMCwiQyI6NDk5MjI1MCwiQ0MiOjEsIkIiOnRydWUsIkZTIjowLCJCQyI6IkUiLCJJQiI6ZmFsc2UsIkNQUiI6MCwiRFAiOiIyMTozMDowMCJ9XX1d",
+          "Capacity": 6,
+          "DiscountToken": null,
+          "BookingClass": "E",
+          "PassengerFares": [
+            {
+              "Discount": 0,
+              "TotalFare": 110000000,
+              "PaxType": "ADL",
+              "SpecialDiscountAllowed": false,
+              "DiscountPercent": null
+            },
+            {
+              "Discount": 0,
+              "TotalFare": 93500000,
+              "PaxType": "CHD",
+              "SpecialDiscountAllowed": false,
+              "DiscountPercent": null
+            },
+            {
+              "Discount": 0,
+              "TotalFare": 14900000,
+              "PaxType": "INF",
+              "SpecialDiscountAllowed": false,
+              "DiscountPercent": null
+            }
+          ],
+          "Baggage": 20,
+          "BaggageType": "KG",
+          "ProviderBaggageType": "",
+          "CabinClass": "Economy",
+          "CabinClassDisplayName": "اکونومی",
+          "FareRulesUrl": null,
+          "FareRules": "این بلیط تا 72 ساعت قبل از پرواز با 30% جریمه، تا 48 ساعت قبل از پرواز با 50% جریمه، تا 24 ساعت قبل از پرواز با 70% جریمه و پس از آن با 85% جریمه به صورت اینترنتی قابل کنسل می باشد.",
+          "ProviderName": "",
+          "CancellationTernEntities": [
+            {
+              "Amount": null,
+              "PercentAmount": 30,
+              "Title": "از لحظه صدور تا 3 روز قبل از پرواز",
+              "TimeTitle": "تا 3 روز",
+              "DayBeforeTitle": "قبل از پرواز",
+              "PenaltyAmountTextFa": "30% جریمه",
+              "PenaltyAmountTextEn": "30% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": 50,
+              "Title": "تا 2 روز قبل از پرواز",
+              "TimeTitle": "تا 2 روز",
+              "DayBeforeTitle": "قبل از پرواز",
+              "PenaltyAmountTextFa": "50% جریمه",
+              "PenaltyAmountTextEn": "50% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": 70,
+              "Title": "تا 1 روز قبل از پرواز",
+              "TimeTitle": "تا 1 روز",
+              "DayBeforeTitle": "قبل از پرواز",
+              "PenaltyAmountTextFa": "70% جریمه",
+              "PenaltyAmountTextEn": "70% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": 85,
+              "Title": "از 1 روز قبل از پرواز به بعد",
+              "TimeTitle": null,
+              "DayBeforeTitle": "پس از پرواز",
+              "PenaltyAmountTextFa": "85% جریمه",
+              "PenaltyAmountTextEn": "85% penalty"
+            }
+          ],
+          "FlightSpecialOffers": [],
+          "IsCharter": false,
+          "IgnorePriceLimit": false,
+          "ExtraTerms": "",
+          "IncludeLowerCapacity": false,
+          "IncludeHigherCapacity": false,
+          "NeedGetPrice": false,
+          "IsAgencyHasPriorityOnShowingFlight": false,
+          "HasOfficialRatePrice": true
+        }
+      ],
+      "Segments": [
+        {
+          "ConnectionTime": "00:00:00",
+          "TotalTime": "01:30:00",
+          "Legs": [
+            {
+              "Id": 21934649,
+              "FlightNumber": "4320",
+              "Origin": "تهران",
+              "OriginAirport": "مهرآباد",
+              "OriginCode": "THR",
+              "Destination": "مشهد",
+              "DestinationAirport": "شهید هاشمی نژاد",
+              "JourneyTime": "01:30:00",
+              "DestinationCode": "MHD",
+              "AirCraft": {
+                "Id": null,
+                "PersianTitle": null,
+                "EnglishTitle": null,
+                "Score": null,
+                "Iatacode": null,
+                "ShortTitle": null
+              },
+              "AirlineCode": "IS",
+              "OperatingAirlineCode": null,
+              "Airline": {
+                "IataCode": "IS",
+                "PersianTitle": "سپهران ایر",
+                "EnglishTitle": "Sepehran Air",
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/IS.svg",
+                "Title": null
+              },
+              "OperatingAirline": {
+                "IataCode": null,
+                "PersianTitle": null,
+                "EnglishTitle": null,
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/.svg",
+                "Title": null
+              },
+              "DepartureDateString": "17 آذر",
+              "DepartureWeekDay": "سه شنبه",
+              "DepartureTerminal": "1",
+              "ArrivalTerminal": "",
+              "DepartureTime": "2026-12-08T21:30:00+03:30",
+              "ArrivalTime": "2026-12-08T23:00:00+03:30",
+              "Status": 0,
+              "FlightStatus": "Ok",
+              "Stops": 0,
+              "AirplaneCode": null,
+              "PngLogoPath": null,
+              "SvgLogoPath": null,
+              "SuggestedServices": [],
+              "AirlineAuxiliaryServices": null,
+              "TechnicalStops": null
+            }
+          ],
+          "IsOriginMismatched": false,
+          "IsDestinationMismatched": false
+        }
+      ],
+      "FareFamilyComponents": null,
+      "UnchangeableInfCount": false,
+      "PassengerCountChangeAllowed": true,
+      "PhoneSale": false,
+      "AutomaticReserve": true,
+      "MustAppearInAutoReserve": false,
+      "MustAppearInPriceTrack": true,
+      "MustAppearInNotifyOnDecreasingPrice": true,
+      "IsFromMultilegSource": false,
+      "SpecialConditions": null,
+      "SpecialConditionTitle": null
+    },
+    {
+      "Id": "21951520",
+      "Score": 0.0,
+      "Prices": [
+        {
+          "Url": null,
+          "UniqueId": "60272e268f0b09e8529691e94dd0e2a45bfc9cdbb2e07f11685f241cc8bfe28a",
+          "ProposalId": "W3siVCI6W3siSSI6IjIxOTUxNTIwIiwiUCI6MCwiRCI6IjY4Nzk5OTg2IiwiQSI6MTEwMDAwMDAwLCJDIjoyNjcxNTQwLCJDQyI6MSwiQiI6dHJ1ZSwiRlMiOjAsIkJDIjoiWSIsIklCIjpmYWxzZSwiQ1BSIjowLCJEUCI6IjIzOjEwOjAwIn1dfV0=",
+          "Capacity": 6,
+          "DiscountToken": null,
+          "BookingClass": "Y",
+          "PassengerFares": [
+            {
+              "Discount": 0,
+              "TotalFare": 110000000,
+              "PaxType": "ADL",
+              "SpecialDiscountAllowed": true,
+              "DiscountPercent": null
+            },
+            {
+              "Discount": 0,
+              "TotalFare": 110000000,
+              "PaxType": "CHD",
+              "SpecialDiscountAllowed": true,
+              "DiscountPercent": null
+            },
+            {
+              "Discount": 0,
+              "TotalFare": 20000000,
+              "PaxType": "INF",
+              "SpecialDiscountAllowed": true,
+              "DiscountPercent": null
+            }
+          ],
+          "Baggage": 20,
+          "BaggageType": "KG",
+          "ProviderBaggageType": null,
+          "CabinClass": "Economy",
+          "CabinClassDisplayName": "اکونومی",
+          "FareRulesUrl": null,
+          "FareRules": "این بلیط تا ساعت 12 سه روز قبل از پرواز با 40% جریمه، تا ساعت 12 یک روز قبل از پرواز با 50% جریمه، تا 7 ساعت قبل از پرواز با 60% جریمه و پس از آن مطابق شرایط و مقررات تامین‌کننده به صورت اینترنتی قابل کنسل می باشد.",
+          "ProviderName": "",
+          "CancellationTernEntities": [
+            {
+              "Amount": null,
+              "PercentAmount": 40,
+              "Title": "از لحظه صدور تا قبل از ساعت 12:00 سه روز قبل از پرواز",
+              "TimeTitle": "تا ساعت 12:00",
+              "DayBeforeTitle": "سه روز قبل از پرواز",
+              "PenaltyAmountTextFa": "40% جریمه",
+              "PenaltyAmountTextEn": "40% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": 50,
+              "Title": "تا قبل از ساعت 12:00 یک روز قبل از پرواز",
+              "TimeTitle": "تا ساعت 12:00",
+              "DayBeforeTitle": "یک روز قبل از پرواز",
+              "PenaltyAmountTextFa": "50% جریمه",
+              "PenaltyAmountTextEn": "50% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": 60,
+              "Title": "تا 7 ساعت قبل از پرواز",
+              "TimeTitle": "تا 7 ساعت",
+              "DayBeforeTitle": "قبل از پرواز",
+              "PenaltyAmountTextFa": "60% جریمه",
+              "PenaltyAmountTextEn": "60% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": null,
+              "Title": "از 7 ساعت قبل از پرواز به بعد",
+              "TimeTitle": null,
+              "DayBeforeTitle": "پس از پرواز",
+              "PenaltyAmountTextFa": "مطابق شرایط و مقررات تامین‌کننده",
+              "PenaltyAmountTextEn": "According to the supplier's terms and conditions"
+            }
+          ],
+          "FlightSpecialOffers": [],
+          "IsCharter": true,
+          "IgnorePriceLimit": false,
+          "ExtraTerms": "",
+          "IncludeLowerCapacity": false,
+          "IncludeHigherCapacity": false,
+          "NeedGetPrice": false,
+          "IsAgencyHasPriorityOnShowingFlight": false,
+          "HasOfficialRatePrice": false
+        },
+        {
+          "Url": null,
+          "UniqueId": "7cbddb7d7e9ea65ed11b56a09e869d617adb9368df58bf9bf94f6f3177936c9c",
+          "ProposalId": "W3siVCI6W3siSSI6IjIxOTUxNTIwIiwiUCI6MCwiRCI6IjY4Njg2NjUxIiwiQSI6MTU1MDAwMDAwLCJDIjozNzY2MTM1LCJDQyI6MiwiQiI6dHJ1ZSwiRlMiOjAsIkJDIjoiQyIsIklCIjpmYWxzZSwiQ1BSIjowLCJEUCI6IjIzOjEwOjAwIn1dfV0=",
+          "Capacity": 9,
+          "DiscountToken": null,
+          "BookingClass": "C",
+          "PassengerFares": [
+            {
+              "Discount": 0,
+              "TotalFare": 155000000,
+              "PaxType": "ADL",
+              "SpecialDiscountAllowed": true,
+              "DiscountPercent": null
+            },
+            {
+              "Discount": 0,
+              "TotalFare": 155000000,
+              "PaxType": "CHD",
+              "SpecialDiscountAllowed": true,
+              "DiscountPercent": null
+            },
+            {
+              "Discount": 0,
+              "TotalFare": 38000000,
+              "PaxType": "INF",
+              "SpecialDiscountAllowed": true,
+              "DiscountPercent": null
+            }
+          ],
+          "Baggage": 25,
+          "BaggageType": "KG",
+          "ProviderBaggageType": null,
+          "CabinClass": "Business",
+          "CabinClassDisplayName": "بیزینس",
+          "FareRulesUrl": null,
+          "FareRules": "این بلیط تا ساعت 12 سه روز قبل از پرواز با 40% جریمه، تا ساعت 12 یک روز قبل از پرواز با 50% جریمه، تا 7 ساعت قبل از پرواز با 60% جریمه و پس از آن مطابق شرایط و مقررات تامین‌کننده به صورت اینترنتی قابل کنسل می باشد.",
+          "ProviderName": "",
+          "CancellationTernEntities": [
+            {
+              "Amount": null,
+              "PercentAmount": 40,
+              "Title": "از لحظه صدور تا قبل از ساعت 12:00 سه روز قبل از پرواز",
+              "TimeTitle": "تا ساعت 12:00",
+              "DayBeforeTitle": "سه روز قبل از پرواز",
+              "PenaltyAmountTextFa": "40% جریمه",
+              "PenaltyAmountTextEn": "40% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": 50,
+              "Title": "تا قبل از ساعت 12:00 یک روز قبل از پرواز",
+              "TimeTitle": "تا ساعت 12:00",
+              "DayBeforeTitle": "یک روز قبل از پرواز",
+              "PenaltyAmountTextFa": "50% جریمه",
+              "PenaltyAmountTextEn": "50% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": 60,
+              "Title": "تا 7 ساعت قبل از پرواز",
+              "TimeTitle": "تا 7 ساعت",
+              "DayBeforeTitle": "قبل از پرواز",
+              "PenaltyAmountTextFa": "60% جریمه",
+              "PenaltyAmountTextEn": "60% penalty"
+            },
+            {
+              "Amount": null,
+              "PercentAmount": null,
+              "Title": "از 7 ساعت قبل از پرواز به بعد",
+              "TimeTitle": null,
+              "DayBeforeTitle": "پس از پرواز",
+              "PenaltyAmountTextFa": "مطابق شرایط و مقررات تامین‌کننده",
+              "PenaltyAmountTextEn": "According to the supplier's terms and conditions"
+            }
+          ],
+          "FlightSpecialOffers": [],
+          "IsCharter": true,
+          "IgnorePriceLimit": false,
+          "ExtraTerms": "",
+          "IncludeLowerCapacity": false,
+          "IncludeHigherCapacity": false,
+          "NeedGetPrice": false,
+          "IsAgencyHasPriorityOnShowingFlight": false,
+          "HasOfficialRatePrice": false
+        }
+      ],
+      "Segments": [
+        {
+          "ConnectionTime": "00:00:00",
+          "TotalTime": "01:30:00",
+          "Legs": [
+            {
+              "Id": 21951520,
+              "FlightNumber": "7730",
+              "Origin": "تهران",
+              "OriginAirport": "مهرآباد",
+              "OriginCode": "THR",
+              "Destination": "مشهد",
+              "DestinationAirport": "شهید هاشمی نژاد",
+              "JourneyTime": "01:30:00",
+              "DestinationCode": "MHD",
+              "AirCraft": {
+                "Id": null,
+                "PersianTitle": null,
+                "EnglishTitle": null,
+                "Score": null,
+                "Iatacode": null,
+                "ShortTitle": null
+              },
+              "AirlineCode": "AXV",
+              "OperatingAirlineCode": null,
+              "Airline": {
+                "IataCode": "AXV",
+                "PersianTitle": "آوا ایر",
+                "EnglishTitle": "Ava Air",
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/AXV.svg",
+                "Title": null
+              },
+              "OperatingAirline": {
+                "IataCode": null,
+                "PersianTitle": null,
+                "EnglishTitle": null,
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/.svg",
+                "Title": null
+              },
+              "DepartureDateString": "17 آذر",
+              "DepartureWeekDay": "سه شنبه",
+              "DepartureTerminal": "2",
+              "ArrivalTerminal": "",
+              "DepartureTime": "2026-12-08T23:10:00+03:30",
+              "ArrivalTime": "2026-12-09T00:40:00+03:30",
+              "Status": 0,
+              "FlightStatus": "Ok",
+              "Stops": 0,
+              "AirplaneCode": null,
+              "PngLogoPath": null,
+              "SvgLogoPath": null,
+              "SuggestedServices": [],
+              "AirlineAuxiliaryServices": null,
+              "TechnicalStops": null
+            }
+          ],
+          "IsOriginMismatched": false,
+          "IsDestinationMismatched": false
+        }
+      ],
+      "FareFamilyComponents": null,
+      "UnchangeableInfCount": false,
+      "PassengerCountChangeAllowed": true,
+      "PhoneSale": false,
+      "AutomaticReserve": true,
+      "MustAppearInAutoReserve": false,
+      "MustAppearInPriceTrack": true,
+      "MustAppearInNotifyOnDecreasingPrice": true,
+      "IsFromMultilegSource": false,
+      "SpecialConditions": null,
+      "SpecialConditionTitle": null
+    },
+    {
+      "Id": "21934609",
+      "Score": 0.0,
+      "Prices": [],
+      "Segments": [
+        {
+          "ConnectionTime": "00:00:00",
+          "TotalTime": "01:30:00",
+          "Legs": [
+            {
+              "Id": 21934609,
+              "FlightNumber": "4310",
+              "Origin": "تهران",
+              "OriginAirport": "مهرآباد",
+              "OriginCode": "THR",
+              "Destination": "مشهد",
+              "DestinationAirport": "شهید هاشمی نژاد",
+              "JourneyTime": "01:30:00",
+              "DestinationCode": "MHD",
+              "AirCraft": {
+                "Id": null,
+                "PersianTitle": null,
+                "EnglishTitle": null,
+                "Score": null,
+                "Iatacode": null,
+                "ShortTitle": null
+              },
+              "AirlineCode": "IS",
+              "OperatingAirlineCode": null,
+              "Airline": {
+                "IataCode": "IS",
+                "PersianTitle": "سپهران ایر",
+                "EnglishTitle": "Sepehran Air",
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/IS.svg",
+                "Title": null
+              },
+              "OperatingAirline": {
+                "IataCode": null,
+                "PersianTitle": null,
+                "EnglishTitle": null,
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/.svg",
+                "Title": null
+              },
+              "DepartureDateString": "17 آذر",
+              "DepartureWeekDay": "سه شنبه",
+              "DepartureTerminal": "1",
+              "ArrivalTerminal": "",
+              "DepartureTime": "2026-12-08T18:00:00+03:30",
+              "ArrivalTime": "2026-12-08T19:30:00+03:30",
+              "Status": 2,
+              "FlightStatus": "Cancelled",
+              "Stops": 0,
+              "AirplaneCode": null,
+              "PngLogoPath": null,
+              "SvgLogoPath": null,
+              "SuggestedServices": [],
+              "AirlineAuxiliaryServices": null,
+              "TechnicalStops": null
+            }
+          ],
+          "IsOriginMismatched": false,
+          "IsDestinationMismatched": false
+        }
+      ],
+      "FareFamilyComponents": null,
+      "UnchangeableInfCount": false,
+      "PassengerCountChangeAllowed": true,
+      "PhoneSale": false,
+      "AutomaticReserve": false,
+      "MustAppearInAutoReserve": false,
+      "MustAppearInPriceTrack": true,
+      "MustAppearInNotifyOnDecreasingPrice": true,
+      "IsFromMultilegSource": false,
+      "SpecialConditions": null,
+      "SpecialConditionTitle": null
+    }
+  ],
+  "_note": "POST https://flight.mrbilit.com/api/Flights AdultCount=6 THR->MHD 2026-12-08; Flights truncated to 3 (2 bookable + 1 with empty Prices = not bookable for 6 pax)"
+}

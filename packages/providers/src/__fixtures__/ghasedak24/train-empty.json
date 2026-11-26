@@ -1,0 +1,19 @@
+{
+  "prev_date": "1405-12-09",
+  "prev_date_fa": "١٤٠٥/١٢/٠٩",
+  "next_date": "1405-12-11",
+  "next_date_fa": "١٤٠٥/١٢/١١",
+  "prev_return_date": null,
+  "prev_return_date_fa": null,
+  "next_return_date": null,
+  "next_return_date_fa": null,
+  "data": {
+    "status": "success",
+    "message": "Success",
+    "data": {
+      "departure": [],
+      "return": [],
+      "info": "مسافران محترم، به اطلاع می‌رساند بلیت‌های استردادی هر روز به فهرست فروش اضافه می‌گردند و امکان خرید آن‌ها برای شما فراهم است.  ساعت‌های افزوده شدن بلیت‌ها به فهرست فروش: ۰۹:۰۰، ۱۲:۰۰، ۱۵:۰۰، ۱۷:۰۰ و ۱۹:۰۰ هر روز"
+    }
+  }
+}

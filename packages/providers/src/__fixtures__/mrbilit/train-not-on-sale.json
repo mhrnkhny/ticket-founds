@@ -1,0 +1,26 @@
+{
+  "trains": [],
+  "filters": {
+    "corporations": [],
+    "minPrice": 0,
+    "maxPrice": 0,
+    "wagonTypes": []
+  },
+  "toLocation": {
+    "latitude": 36.30437469482422,
+    "longitude": 59.624202728271484,
+    "title": "مشهد"
+  },
+  "fromLocation": {
+    "latitude": 35.65814208984375,
+    "longitude": 51.398014068603516,
+    "title": "تهران"
+  },
+  "contentPath": "https://train.mrbilit.com/Content/",
+  "meta": {
+    "alwaysHasTrain": true,
+    "routeNotFound": false
+  },
+  "trainPackages": [],
+  "_note": "same query, date=2027-03-01 (sales not yet open): empty trains + meta.alwaysHasTrain=true"
+}

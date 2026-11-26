@@ -1,0 +1,225 @@
+{
+  "filterOptions": {
+    "price": {
+      "minPrice": "16040000",
+      "maxPrice": "16615000"
+    },
+    "vehicleTypes": [
+      "Bus"
+    ],
+    "terminals": {
+      "originTerminals": [
+        {
+          "terminalPersianName": "جنوب (خزانه)",
+          "terminalEnglishName": "south-khazaneh"
+        },
+        {
+          "terminalPersianName": "غرب (آزادی)",
+          "terminalEnglishName": "west-azadi"
+        },
+        {
+          "terminalPersianName": "بیهقی (آرژانتین)",
+          "terminalEnglishName": "beyhaghi-argentina"
+        },
+        {
+          "terminalPersianName": "پرديس مسافربري شرق",
+          "terminalEnglishName": "east-tehranpars"
+        }
+      ],
+      "destinationTerminals": [
+        {
+          "terminalPersianName": "امام رضا",
+          "terminalEnglishName": "emamreza"
+        }
+      ]
+    },
+    "companies": [
+      {
+        "companyUniqueCode": "11321006SE11215",
+        "companyPersianName": "تعاونی 12 گیتی نورد",
+        "companyEnglishName": "giti-navard",
+        "companyLogo": "https://cdn.safar724.com/Content/Images/Companies/CompanyLogo/PNG/giti-navard.png",
+        "count": 6
+      },
+      {
+        "companyUniqueCode": "11321006PA1100807",
+        "companyPersianName": "تعاونی 6 ایمن سفر",
+        "companyEnglishName": "imen-safar",
+        "companyLogo": "https://cdn.safar724.com/Content/Images/Companies/CompanyLogo/PNG/imen-safar-iranian.png",
+        "count": 1
+      }
+    ]
+  },
+  "hasService": true,
+  "date": "1405-09-17",
+  "originPersianName": "تهران",
+  "originEnglishName": "tehran",
+  "originCode": "11320000",
+  "destinationPersianName": "مشهد",
+  "destinationEnglishName": "mashhad",
+  "destinationCode": "31310000",
+  "today": "1405/09/05",
+  "logo": "/Content/Images/logo.png",
+  "items": [
+    {
+      "id": 40760421,
+      "isVip": false,
+      "busType": "وی آی پی29نفره صندلی تخت شو همراه باشارژراختصاصی",
+      "price": 16100000,
+      "midwayCity": "",
+      "midwayCityCode": "",
+      "midwayEnglishName": "",
+      "companyCode": "SE11215",
+      "originTerminalName": "south-khazaneh",
+      "originTerminalPersianName": "جنوب (خزانه)",
+      "originTerminalCode": "11321006",
+      "destinationTerminalPersianName": "امام رضا",
+      "destinationTerminalName": "emamreza",
+      "destinationTerminalCode": "31310000",
+      "companyName": "giti-navard",
+      "companyPersianName": "تعاونی 12 گیتی نورد",
+      "departureTime": "06:00",
+      "departureDate": "1405/09/17",
+      "description": "<company phone redacted>",
+      "briefDescription": null,
+      "destinationCode": "31310000",
+      "destinationCity": null,
+      "originCode": null,
+      "originCity": null,
+      "availableSeatCount": 23,
+      "discountPercentage": 0.0,
+      "companyLogo": "https://cdn.safar724.com/Content/Images/Companies/CompanyLogo/PNG/giti-navard.png",
+      "companyId": 740,
+      "companyUrl": "/giti-navard/tehran-south-khazaneh",
+      "originTerminalUrl": "tehran-south-khazaneh",
+      "destinationTerminalUrl": "mashhad-emamreza",
+      "vehicleType": "Bus",
+      "status": "Available",
+      "frontSeatPrice": null,
+      "facilities": [],
+      "refundRules": [
+        {
+          "from": null,
+          "to": "-01:00:00",
+          "percent": 10.0,
+          "message": "تا ۱ ساعت قبل حرکت"
+        },
+        {
+          "from": "-01:00:00",
+          "to": null,
+          "percent": 50.0,
+          "message": "کمتر از ۱ ساعت به حرکت"
+        }
+      ],
+      "capacity": 23,
+      "isSpecialCharter": false
+    },
+    {
+      "id": 40760422,
+      "isVip": false,
+      "busType": "وی آی پی25نفره صندلی تخت شوهمراه باشارژراختصاصی",
+      "price": 16100000,
+      "midwayCity": "",
+      "midwayCityCode": "",
+      "midwayEnglishName": "",
+      "companyCode": "SE11215",
+      "originTerminalName": "south-khazaneh",
+      "originTerminalPersianName": "جنوب (خزانه)",
+      "originTerminalCode": "11321006",
+      "destinationTerminalPersianName": "امام رضا",
+      "destinationTerminalName": "emamreza",
+      "destinationTerminalCode": "31310000",
+      "companyName": "giti-navard",
+      "companyPersianName": "تعاونی 12 گیتی نورد",
+      "departureTime": "07:00",
+      "departureDate": "1405/09/17",
+      "description": "<company phone redacted>",
+      "briefDescription": null,
+      "destinationCode": "31310000",
+      "destinationCity": null,
+      "originCode": null,
+      "originCity": null,
+      "availableSeatCount": 18,
+      "discountPercentage": 0.0,
+      "companyLogo": "https://cdn.safar724.com/Content/Images/Companies/CompanyLogo/PNG/giti-navard.png",
+      "companyId": 740,
+      "companyUrl": "/giti-navard/tehran-south-khazaneh",
+      "originTerminalUrl": "tehran-south-khazaneh",
+      "destinationTerminalUrl": "mashhad-emamreza",
+      "vehicleType": "Bus",
+      "status": "Available",
+      "frontSeatPrice": null,
+      "facilities": [],
+      "refundRules": [
+        {
+          "from": null,
+          "to": "-01:00:00",
+          "percent": 10.0,
+          "message": "تا ۱ ساعت قبل حرکت"
+        },
+        {
+          "from": "-01:00:00",
+          "to": null,
+          "percent": 50.0,
+          "message": "کمتر از ۱ ساعت به حرکت"
+        }
+      ],
+      "capacity": 18,
+      "isSpecialCharter": false
+    },
+    {
+      "id": 40960090,
+      "isVip": false,
+      "busType": "اتوبوس مارال سه محور تحت خوابشو شارژر دار",
+      "price": 16100000,
+      "midwayCity": "",
+      "midwayCityCode": "",
+      "midwayEnglishName": "",
+      "companyCode": "PA1100807",
+      "originTerminalName": "south-khazaneh",
+      "originTerminalPersianName": "جنوب (خزانه)",
+      "originTerminalCode": "11321006",
+      "destinationTerminalPersianName": "امام رضا",
+      "destinationTerminalName": "emamreza",
+      "destinationTerminalCode": "31310000",
+      "companyName": "imen-safar",
+      "companyPersianName": "تعاونی 6 ایمن سفر",
+      "departureTime": "08:15",
+      "departureDate": "1405/09/17",
+      "description": "<company phone redacted>",
+      "briefDescription": null,
+      "destinationCode": "31310000",
+      "destinationCity": null,
+      "originCode": null,
+      "originCity": null,
+      "availableSeatCount": 20,
+      "discountPercentage": 0.0,
+      "companyLogo": "https://cdn.safar724.com/Content/Images/Companies/CompanyLogo/PNG/imen-safar-iranian.png",
+      "companyId": 26748,
+      "companyUrl": "/imen-safar/tehran-south-khazaneh",
+      "originTerminalUrl": "tehran-south-khazaneh",
+      "destinationTerminalUrl": "mashhad-emamreza",
+      "vehicleType": "Bus",
+      "status": "Available",
+      "frontSeatPrice": null,
+      "facilities": [],
+      "refundRules": [
+        {
+          "from": null,
+          "to": "-01:00:00",
+          "percent": 10.0,
+          "message": "تا ۱ ساعت قبل حرکت"
+        },
+        {
+          "from": "-01:00:00",
+          "to": null,
+          "percent": 50.0,
+          "message": "کمتر از ۱ ساعت به حرکت"
+        }
+      ],
+      "capacity": 20,
+      "isSpecialCharter": false
+    }
+  ],
+  "_items_total": 34
+}

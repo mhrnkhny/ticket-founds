@@ -1,0 +1,485 @@
+{
+  "trains": [
+    {
+      "id": 3413000,
+      "from": 1,
+      "to": 191,
+      "fromName": "تهران",
+      "toName": "مشهد",
+      "trainNumber": 318,
+      "departureTime": "2026-12-08T09:10:00",
+      "arrivalTime": "2026-12-08T21:30:00",
+      "provider": 1,
+      "providerName": "رجا",
+      "corporationID": 1,
+      "corporationIds": [
+        1,
+        12
+      ],
+      "corporationName": "رجا",
+      "weekday": "سه‌شنبه",
+      "dateString": "17 آذر",
+      "arrivalDateString": "17 آذر",
+      "fromCache": true,
+      "cancellable": true,
+      "isForeign": false,
+      "prices": [
+        {
+          "sellType": 3,
+          "classes": [
+            {
+              "id": 9979005,
+              "price": 9150500,
+              "capacity": 69,
+              "wagonName": "4 ستاره اتوبوسی صبا",
+              "shortTitle": "صبا",
+              "compartmentType": "اتوبوسی",
+              "class": "چهار ستاره",
+              "features": [],
+              "airConditioning": true,
+              "media": false,
+              "isCompartment": false,
+              "compartmentCapacity": 4,
+              "discount": 1449500,
+              "wagonID": 1093,
+              "capacityString": "69",
+              "hasHotel": false,
+              "isAvailable": true,
+              "cancellationTerms": "قوانین کنسلی توسط راه‌آهن جمهوری اسلامی ایران تعیین می‌گردد. لطفا تا پایان سفر، بلیط (دیجیتال یا چاپی) و کارت شناسایی معتبر را همراه داشته باشید. از سوار شدن مسافران بدون بلیط یا با بلیط غیرهمنام در زمان کنترل ممانعت خواهد شد.استرداد اینترنتی وجه بلیط ، فقط به کارتی که با آن بلیط خریداری شده و به نام یکی از مسافران قطار می باشد امکان پذیر است.",
+              "reservationAvailable": true,
+              "pngLogoPath": "Logos/png/default.png",
+              "svgLogoPath": "Logos/svg/default.svg",
+              "minPersons": 1,
+              "owner": 1,
+              "ownerName": "رجا",
+              "hasCompartmentCapacity": true,
+              "hotelId": null,
+              "hotelName": null,
+              "roundTrip": false,
+              "hasSpecialDiscount": false,
+              "score": null,
+              "cancellationTermEntries": [
+                {
+                  "amount": null,
+                  "percentAmount": 0,
+                  "title": "تا یک ساعت پس از صدور (به شرط عدم حرکت قطار)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 10,
+                  "title": "تا 3 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 20,
+                  "title": "تا 2 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 40,
+                  "title": "تا 1 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 50,
+                  "title": "از 12 ظهر روز قبل تا 3 ساعت مانده به حرکت"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 90,
+                  "title": "از 3 ساعت مانده تا لحظه حرکت"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 100,
+                  "title": "بعد از حرکت قطار"
+                }
+              ],
+              "suggestedServices": [],
+              "wagonServices": [
+                {
+                  "hasService": false,
+                  "title": "صوتی و تصویری"
+                },
+                {
+                  "hasService": true,
+                  "title": "تهویه"
+                }
+              ]
+            },
+            {
+              "id": 9996698,
+              "price": 0,
+              "capacity": 0,
+              "wagonName": "4 ستاره اتوبوسی صبا",
+              "shortTitle": "صبا",
+              "compartmentType": "اتوبوسی",
+              "class": "چهار ستاره",
+              "features": [],
+              "airConditioning": true,
+              "media": false,
+              "isCompartment": false,
+              "compartmentCapacity": 4,
+              "discount": 1449500,
+              "wagonID": 1093,
+              "capacityString": "0",
+              "hasHotel": false,
+              "isAvailable": false,
+              "cancellationTerms": "قوانین کنسلی توسط راه‌آهن جمهوری اسلامی ایران تعیین می‌گردد. لطفا تا پایان سفر، بلیط (دیجیتال یا چاپی) و کارت شناسایی معتبر را همراه داشته باشید. از سوار شدن مسافران بدون بلیط یا با بلیط غیرهمنام در زمان کنترل ممانعت خواهد شد.استرداد اینترنتی وجه بلیط ، فقط به کارتی که با آن بلیط خریداری شده و به نام یکی از مسافران قطار می باشد امکان پذیر است.",
+              "reservationAvailable": true,
+              "pngLogoPath": "Logos/png/default.png",
+              "svgLogoPath": "Logos/svg/default.svg",
+              "minPersons": 1,
+              "owner": 1,
+              "ownerName": "رجا",
+              "hasCompartmentCapacity": true,
+              "hotelId": null,
+              "hotelName": null,
+              "roundTrip": false,
+              "hasSpecialDiscount": false,
+              "score": null,
+              "cancellationTermEntries": [
+                {
+                  "amount": null,
+                  "percentAmount": 0,
+                  "title": "تا یک ساعت پس از صدور (به شرط عدم حرکت قطار)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 10,
+                  "title": "تا 3 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 20,
+                  "title": "تا 2 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 40,
+                  "title": "تا 1 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 50,
+                  "title": "از 12 ظهر روز قبل تا 3 ساعت مانده به حرکت"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 90,
+                  "title": "از 3 ساعت مانده تا لحظه حرکت"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 100,
+                  "title": "بعد از حرکت قطار"
+                }
+              ],
+              "suggestedServices": [],
+              "wagonServices": [
+                {
+                  "hasService": false,
+                  "title": "صوتی و تصویری"
+                },
+                {
+                  "hasService": true,
+                  "title": "تهویه"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "score": null
+    },
+    {
+      "id": 3413007,
+      "from": 1,
+      "to": 191,
+      "fromName": "تهران",
+      "toName": "مشهد",
+      "trainNumber": 370,
+      "departureTime": "2026-12-08T07:45:00",
+      "arrivalTime": "2026-12-08T16:35:00",
+      "provider": 1,
+      "providerName": "رجا",
+      "corporationID": 1,
+      "corporationIds": [
+        1,
+        12
+      ],
+      "corporationName": "رجا",
+      "weekday": "سه‌شنبه",
+      "dateString": "17 آذر",
+      "arrivalDateString": "17 آذر",
+      "fromCache": true,
+      "cancellable": true,
+      "isForeign": false,
+      "prices": [
+        {
+          "sellType": 3,
+          "classes": [
+            {
+              "id": 9979017,
+              "price": 18250000,
+              "capacity": 89,
+              "wagonName": "4 ستاره  سالنی پردیس",
+              "shortTitle": "پردیس",
+              "compartmentType": "اتوبوسی",
+              "class": "چهار ستاره",
+              "features": [
+                "سالنی"
+              ],
+              "airConditioning": true,
+              "media": false,
+              "isCompartment": false,
+              "compartmentCapacity": 4,
+              "discount": 2900000,
+              "wagonID": 5316,
+              "capacityString": "89",
+              "hasHotel": false,
+              "isAvailable": true,
+              "cancellationTerms": "قوانین کنسلی توسط راه‌آهن جمهوری اسلامی ایران تعیین می‌گردد. لطفا تا پایان سفر، بلیط (دیجیتال یا چاپی) و کارت شناسایی معتبر را همراه داشته باشید. از سوار شدن مسافران بدون بلیط یا با بلیط غیرهمنام در زمان کنترل ممانعت خواهد شد.استرداد اینترنتی وجه بلیط ، فقط به کارتی که با آن بلیط خریداری شده و به نام یکی از مسافران قطار می باشد امکان پذیر است.",
+              "reservationAvailable": true,
+              "pngLogoPath": "Logos/png/default.png",
+              "svgLogoPath": "Logos/svg/default.svg",
+              "minPersons": 1,
+              "owner": 1,
+              "ownerName": "رجا",
+              "hasCompartmentCapacity": true,
+              "hotelId": null,
+              "hotelName": null,
+              "roundTrip": false,
+              "hasSpecialDiscount": false,
+              "score": null,
+              "cancellationTermEntries": [
+                {
+                  "amount": null,
+                  "percentAmount": 0,
+                  "title": "تا یک ساعت پس از صدور (به شرط عدم حرکت قطار)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 10,
+                  "title": "تا 3 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 20,
+                  "title": "تا 2 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 40,
+                  "title": "تا 1 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 50,
+                  "title": "از 12 ظهر روز قبل تا 3 ساعت مانده به حرکت"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 90,
+                  "title": "از 3 ساعت مانده تا لحظه حرکت"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 100,
+                  "title": "بعد از حرکت قطار"
+                }
+              ],
+              "suggestedServices": [],
+              "wagonServices": [
+                {
+                  "hasService": false,
+                  "title": "صوتی و تصویری"
+                },
+                {
+                  "hasService": true,
+                  "title": "تهویه"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "score": null
+    },
+    {
+      "id": 3412998,
+      "from": 1,
+      "to": 191,
+      "fromName": "تهران",
+      "toName": "مشهد",
+      "trainNumber": 166,
+      "departureTime": "2026-12-08T18:45:00",
+      "arrivalTime": "2026-12-09T05:10:00",
+      "provider": 3,
+      "providerName": "رجا",
+      "corporationID": 10,
+      "corporationIds": [
+        10,
+        21
+      ],
+      "corporationName": "ریل سیر کوثر",
+      "weekday": "سه‌شنبه",
+      "dateString": "17 آذر",
+      "arrivalDateString": "18 آذر",
+      "fromCache": true,
+      "cancellable": true,
+      "isForeign": false,
+      "prices": [
+        {
+          "sellType": 3,
+          "classes": [
+            {
+              "id": 9979001,
+              "price": 0,
+              "capacity": 0,
+              "wagonName": "5 ستاره زمرد (باپذیرایی و شام )",
+              "shortTitle": "زمرد",
+              "compartmentType": "کوپه 4 نفره",
+              "class": "پنج ستاره",
+              "features": [
+                "پذیرایی",
+                "شام"
+              ],
+              "airConditioning": true,
+              "media": true,
+              "isCompartment": true,
+              "compartmentCapacity": 4,
+              "discount": 5700000,
+              "wagonID": 5346,
+              "capacityString": "0",
+              "hasHotel": false,
+              "isAvailable": false,
+              "cancellationTerms": "قوانین کنسلی توسط راه‌آهن جمهوری اسلامی ایران تعیین می‌گردد. لطفا تا پایان سفر، بلیط (دیجیتال یا چاپی) و کارت شناسایی معتبر را همراه داشته باشید. از سوار شدن مسافران بدون بلیط یا با بلیط غیرهمنام در زمان کنترل ممانعت خواهد شد.استرداد اینترنتی وجه بلیط ، فقط به کارتی که با آن بلیط خریداری شده و به نام یکی از مسافران قطار می باشد امکان پذیر است.",
+              "reservationAvailable": true,
+              "pngLogoPath": "Logos/png/default.png",
+              "svgLogoPath": "Logos/svg/default.svg",
+              "minPersons": 1,
+              "owner": 10,
+              "ownerName": "ریل سیر کوثر",
+              "hasCompartmentCapacity": false,
+              "hotelId": null,
+              "hotelName": null,
+              "roundTrip": false,
+              "hasSpecialDiscount": false,
+              "score": null,
+              "cancellationTermEntries": [
+                {
+                  "amount": null,
+                  "percentAmount": 0,
+                  "title": "تا یک ساعت پس از صدور (به شرط عدم حرکت قطار)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 10,
+                  "title": "تا 3 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 20,
+                  "title": "تا 2 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 40,
+                  "title": "تا 1 روز مانده به حرکت (تا 12 ظهر)"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 50,
+                  "title": "از 12 ظهر روز قبل تا 3 ساعت مانده به حرکت"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 90,
+                  "title": "از 3 ساعت مانده تا لحظه حرکت"
+                },
+                {
+                  "amount": null,
+                  "percentAmount": 100,
+                  "title": "بعد از حرکت قطار"
+                }
+              ],
+              "suggestedServices": [],
+              "wagonServices": [
+                {
+                  "hasService": true,
+                  "title": "صوتی و تصویری"
+                },
+                {
+                  "hasService": true,
+                  "title": "تهویه"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "score": null
+    }
+  ],
+  "filters": {
+    "corporations": [
+      {
+        "id": 10,
+        "name": "ریل سیر کوثر",
+        "ids": [
+          10,
+          21
+        ]
+      },
+      {
+        "id": 1,
+        "name": "رجا",
+        "ids": [
+          1,
+          12
+        ]
+      },
+      {
+        "id": 2,
+        "name": "بن ریل",
+        "ids": [
+          2
+        ]
+      }
+    ],
+    "minPrice": 9150500,
+    "maxPrice": 18250000,
+    "wagonTypes": [
+      {
+        "id": 5346,
+        "name": "5 ستاره زمرد (باپذيرايي و شام )"
+      },
+      {
+        "id": 5333,
+        "name": "3ستاره 6تخته پارسي"
+      },
+      {
+        "id": 1093,
+        "name": "4 ستاره اتوبوسي صبا"
+      }
+    ]
+  },
+  "toLocation": {
+    "latitude": 36.30437469482422,
+    "longitude": 59.624202728271484,
+    "title": "مشهد"
+  },
+  "fromLocation": {
+    "latitude": 35.65814208984375,
+    "longitude": 51.398014068603516,
+    "title": "تهران"
+  },
+  "contentPath": "https://train.mrbilit.com/Content/",
+  "meta": {
+    "alwaysHasTrain": false,
+    "routeNotFound": false
+  },
+  "trainPackages": [],
+  "_note": "GET https://train.mrbilit.com/api/GetAvailable/v2?from=1&to=191&date=2026-12-08&genderCode=3&adultCount=6&childCount=0&infantCount=0 ; trains truncated to 3 (2 available + 1 sold out)"
+}

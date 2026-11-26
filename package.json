@@ -1,0 +1,38 @@
+{
+  "name": "ticket-monitor",
+  "private": true,
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@tm/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration --concurrency=1",
+    "test:e2e": "pnpm --filter @tm/web test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @tm/database db:generate",
+    "db:migrate": "pnpm --filter @tm/database db:migrate",
+    "db:migrate:dev": "pnpm --filter @tm/database db:migrate:dev",
+    "db:validate": "pnpm --filter @tm/database db:validate",
+    "db:seed": "pnpm --filter @tm/worker seed",
+    "worker:once": "pnpm --filter @tm/worker start:once",
+    "worker:continuous": "pnpm --filter @tm/worker start:continuous",
+    "worker:cleanup": "pnpm --filter @tm/worker cleanup"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.19.4",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.13",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

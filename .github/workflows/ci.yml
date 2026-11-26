@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: ticket
+          POSTGRES_PASSWORD: ticket
+          POSTGRES_DB: ticket_monitor
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ticket -d ticket_monitor" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://ticket:ticket@localhost:5432/ticket_monitor
+      DIRECT_DATABASE_URL: postgresql://ticket:ticket@localhost:5432/ticket_monitor
+      TEST_DATABASE_URL: postgresql://ticket:ticket@localhost:5432/ticket_monitor_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Create test database
+        run: PGPASSWORD=ticket psql -h localhost -U ticket -d ticket_monitor -c 'CREATE DATABASE ticket_monitor_test'
+
+      - name: Formatting
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Prisma schema + migrations (apply, then check for drift)
+        run: pnpm db:migrate && pnpm db:validate
+      - name: Integration tests (PostgreSQL)
+        run: pnpm test:integration
+
+      - name: Production build (no application secrets present)
+        run: pnpm --filter @tm/web build
+        env:
+          DATABASE_URL: ''
+          DIRECT_DATABASE_URL: ''
+
+      - name: End-to-end tests
+        run: |
+          pnpm --filter @tm/web exec playwright install --with-deps chromium
+          pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          retention-days: 7

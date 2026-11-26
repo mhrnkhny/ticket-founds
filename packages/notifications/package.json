@@ -1,0 +1,19 @@
+{
+  "name": "@tm/notifications",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "vitest run --passWithNoTests --dir src"
+  },
+  "dependencies": {
+    "@tm/contracts": "workspace:*",
+    "@tm/config": "workspace:*",
+    "@tm/database": "workspace:*"
+  }
+}

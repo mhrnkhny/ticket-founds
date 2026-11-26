@@ -1,0 +1,27 @@
+{
+  "name": "@tm/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:validate": "prisma validate && prisma migrate status && prisma migrate diff --from-config-datasource --to-schema ../../prisma/schema.prisma --exit-code",
+    "postinstall": "prisma generate",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint src --ignore-pattern 'src/generated/**'",
+    "test": "vitest run --passWithNoTests --dir src"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@tm/contracts": "workspace:*"
+  }
+}

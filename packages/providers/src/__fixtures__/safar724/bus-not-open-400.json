@@ -1,0 +1,6 @@
+{
+  "httpStatusCode": 400,
+  "errorCode": "DatesDoNotMatch",
+  "errorMessage": "از لحاظ زمانی تطابقت ندارند",
+  "errors": null
+}

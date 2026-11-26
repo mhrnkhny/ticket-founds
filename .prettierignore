@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+**/.next
+**/node_modules
+**/generated
+**/test-results
+**/playwright-report
+prisma/migrations
+coverage
+**/__fixtures__
+**/.turbo
+.claude

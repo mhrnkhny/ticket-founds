@@ -1,0 +1,48 @@
+# Local development stack. Production uses Neon (database), Vercel (web) and GitHub Actions (worker).
+#   docker compose up -d postgres          # database only (typical: run web/worker on the host)
+#   docker compose --profile app up        # database + web + continuous worker in containers
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ticket
+      POSTGRES_PASSWORD: ticket
+      POSTGRES_DB: ticket_monitor
+    ports:
+      - '${POSTGRES_PORT:-5433}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ticket -d ticket_monitor']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    profiles: [app]
+    build: { context: ., dockerfile: docker/Dockerfile }
+    command: sh -c "pnpm db:migrate && pnpm --filter @tm/web dev --hostname 0.0.0.0"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://ticket:ticket@postgres:5432/ticket_monitor
+      DIRECT_DATABASE_URL: postgresql://ticket:ticket@postgres:5432/ticket_monitor
+    ports:
+      - '3000:3000'
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    profiles: [app]
+    build: { context: ., dockerfile: docker/Dockerfile }
+    command: sh -c "pnpm worker:continuous"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://ticket:ticket@postgres:5432/ticket_monitor
+      WORKER_MODE: continuous
+    depends_on:
+      postgres: { condition: service_healthy }
+      web: { condition: service_started }
+
+volumes:
+  pgdata:

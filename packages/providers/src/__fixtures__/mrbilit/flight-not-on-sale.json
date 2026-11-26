@@ -1,0 +1,206 @@
+{
+  "Meta": {
+    "RoutesInfo": [
+      {
+        "Origin": {
+          "PersianTitle": "تهران",
+          "EnglishTitle": "Tehran",
+          "IataCode": "THR",
+          "Latitude": 35.6915,
+          "Longitude": 51.3219,
+          "IsInternational": false,
+          "CityIataCode": "THR"
+        },
+        "Destination": {
+          "PersianTitle": "مشهد",
+          "EnglishTitle": "Mashhad",
+          "IataCode": "MHD",
+          "Latitude": 36.2272,
+          "Longitude": 59.6417,
+          "IsInternational": false,
+          "CityIataCode": "MHD"
+        }
+      }
+    ],
+    "Airlines": [
+      {
+        "IataCode": "NV",
+        "PersianTitle": "کارون",
+        "EnglishTitle": "Karun",
+        "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/NV.svg",
+        "Title": null
+      },
+      {
+        "IataCode": "W5",
+        "PersianTitle": "ماهان",
+        "EnglishTitle": "Mahan Air",
+        "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/W5.svg",
+        "Title": null
+      }
+    ],
+    "TotalCount": 2,
+    "MinPrice": 0,
+    "MaxPrice": 0,
+    "ShowIataCodeOnCard": false,
+    "HasPriceFreezeOnRote": true,
+    "RouteNotFound": false,
+    "BaggageInfos": [],
+    "CabinClasses": [],
+    "HasHigherPriceCapacityCard": false
+  },
+  "Flights": [
+    {
+      "Id": "21948906",
+      "Score": 0.0,
+      "Prices": [],
+      "Segments": [
+        {
+          "ConnectionTime": "00:00:00",
+          "TotalTime": "01:30:00",
+          "Legs": [
+            {
+              "Id": 21948906,
+              "FlightNumber": "2638",
+              "Origin": "تهران",
+              "OriginAirport": "مهرآباد",
+              "OriginCode": "THR",
+              "Destination": "مشهد",
+              "DestinationAirport": "شهید هاشمی نژاد",
+              "JourneyTime": "01:30:00",
+              "DestinationCode": "MHD",
+              "AirCraft": {
+                "Id": 68,
+                "PersianTitle": "بوئینگ 737",
+                "EnglishTitle": "Boeing 737-500 pax",
+                "Score": 1.0,
+                "Iatacode": "735",
+                "ShortTitle": "Boeing 737"
+              },
+              "AirlineCode": "NV",
+              "OperatingAirlineCode": null,
+              "Airline": {
+                "IataCode": "NV",
+                "PersianTitle": "کارون",
+                "EnglishTitle": "Karun",
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/NV.svg",
+                "Title": null
+              },
+              "OperatingAirline": {
+                "IataCode": null,
+                "PersianTitle": null,
+                "EnglishTitle": null,
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/.svg",
+                "Title": null
+              },
+              "DepartureDateString": "10 اسفند",
+              "DepartureWeekDay": "دوشنبه",
+              "DepartureTerminal": "2",
+              "ArrivalTerminal": "",
+              "DepartureTime": "2027-03-01T21:30:00+03:30",
+              "ArrivalTime": "2027-03-01T23:00:00+03:30",
+              "Status": 0,
+              "FlightStatus": "Ok",
+              "Stops": 0,
+              "AirplaneCode": "735",
+              "PngLogoPath": null,
+              "SvgLogoPath": null,
+              "SuggestedServices": [],
+              "AirlineAuxiliaryServices": null,
+              "TechnicalStops": null
+            }
+          ],
+          "IsOriginMismatched": false,
+          "IsDestinationMismatched": false
+        }
+      ],
+      "FareFamilyComponents": null,
+      "UnchangeableInfCount": false,
+      "PassengerCountChangeAllowed": true,
+      "PhoneSale": false,
+      "AutomaticReserve": true,
+      "MustAppearInAutoReserve": true,
+      "MustAppearInPriceTrack": true,
+      "MustAppearInNotifyOnDecreasingPrice": true,
+      "IsFromMultilegSource": false,
+      "SpecialConditions": null,
+      "SpecialConditionTitle": null
+    },
+    {
+      "Id": "21966001",
+      "Score": 0.0,
+      "Prices": [],
+      "Segments": [
+        {
+          "ConnectionTime": "00:00:00",
+          "TotalTime": "01:30:00",
+          "Legs": [
+            {
+              "Id": 21966001,
+              "FlightNumber": "1037",
+              "Origin": "تهران",
+              "OriginAirport": "مهرآباد",
+              "OriginCode": "THR",
+              "Destination": "مشهد",
+              "DestinationAirport": "شهید هاشمی نژاد",
+              "JourneyTime": "01:30:00",
+              "DestinationCode": "MHD",
+              "AirCraft": {
+                "Id": 44,
+                "PersianTitle": "ایرباس A340",
+                "EnglishTitle": "Airbus A340-300",
+                "Score": 1.0,
+                "Iatacode": "343",
+                "ShortTitle": "Airbus A340"
+              },
+              "AirlineCode": "W5",
+              "OperatingAirlineCode": null,
+              "Airline": {
+                "IataCode": "W5",
+                "PersianTitle": "ماهان",
+                "EnglishTitle": "Mahan Air",
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/W5.svg",
+                "Title": null
+              },
+              "OperatingAirline": {
+                "IataCode": null,
+                "PersianTitle": null,
+                "EnglishTitle": null,
+                "Logo": "https://static.mrbilit.com/img/AirlineLogos/svg/.svg",
+                "Title": null
+              },
+              "DepartureDateString": "10 اسفند",
+              "DepartureWeekDay": "دوشنبه",
+              "DepartureTerminal": "1",
+              "ArrivalTerminal": "",
+              "DepartureTime": "2027-03-01T20:30:00+03:30",
+              "ArrivalTime": "2027-03-01T22:00:00+03:30",
+              "Status": 0,
+              "FlightStatus": "Ok",
+              "Stops": 0,
+              "AirplaneCode": "343",
+              "PngLogoPath": null,
+              "SvgLogoPath": null,
+              "SuggestedServices": [],
+              "AirlineAuxiliaryServices": null,
+              "TechnicalStops": null
+            }
+          ],
+          "IsOriginMismatched": false,
+          "IsDestinationMismatched": false
+        }
+      ],
+      "FareFamilyComponents": null,
+      "UnchangeableInfCount": false,
+      "PassengerCountChangeAllowed": true,
+      "PhoneSale": false,
+      "AutomaticReserve": true,
+      "MustAppearInAutoReserve": true,
+      "MustAppearInPriceTrack": true,
+      "MustAppearInNotifyOnDecreasingPrice": true,
+      "IsFromMultilegSource": false,
+      "SpecialConditions": null,
+      "SpecialConditionTitle": null
+    }
+  ],
+  "_note": "date=2027-03-01: only schedule entries, all Prices empty"
+}

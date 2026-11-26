@@ -1,0 +1,28 @@
+{
+  "name": "@tm/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start:once": "tsx src/main.ts --mode=once",
+    "start:continuous": "tsx src/main.ts --mode=continuous",
+    "check": "tsx src/main.ts --mode=manual",
+    "cleanup": "tsx src/main.ts --mode=cleanup",
+    "verify-providers": "tsx src/verify-providers.ts",
+    "seed": "tsx src/seed.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "vitest run --passWithNoTests --dir src"
+  },
+  "dependencies": {
+    "@tm/config": "workspace:*",
+    "@tm/contracts": "workspace:*",
+    "@tm/database": "workspace:*",
+    "@tm/monitoring": "workspace:*",
+    "@tm/notifications": "workspace:*",
+    "@tm/providers": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}

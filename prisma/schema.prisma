@@ -1,0 +1,449 @@
+// Ticket Monitor — PostgreSQL schema (Neon in production, Docker Postgres locally).
+// Connection URLs live in packages/database/prisma.config.ts (migrations use DIRECT_DATABASE_URL,
+// the application uses the pooled DATABASE_URL through the pg driver adapter).
+// CHECK constraints that Prisma cannot express are added in the migrations as raw SQL.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../packages/database/src/generated/prisma"
+  moduleFormat = "esm"
+  runtime      = "nodejs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Auth (better-auth tables) ─────────────────────────────
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("ADMIN")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  monitoringRequests MonitoringRequest[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limits")
+}
+
+// ───────────────────────────── Domain enums ─────────────────────────────
+
+enum TransportType {
+  TRAIN
+  FLIGHT
+  BUS
+}
+
+enum RequestStatus {
+  ACTIVE
+  PAUSED
+  EXPIRED
+}
+
+enum AvailabilityStatus {
+  AVAILABLE
+  PARTIAL
+  SOLD_OUT
+  NOT_OPENED
+  UNKNOWN
+  PROVIDER_UNAVAILABLE
+  PROVIDER_ERROR
+}
+
+enum IntegrationType {
+  OFFICIAL_API
+  PUBLIC_API
+  WEBSITE_API
+  BROWSER
+  NONE
+}
+
+enum ProviderOperationalStatus {
+  OPERATIONAL
+  DEGRADED
+  UNTESTED
+  UNSUPPORTED
+  BLOCKED
+}
+
+enum TripLeg {
+  OUTBOUND
+  RETURN
+}
+
+enum ExecutionStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+  SKIPPED
+  ABANDONED
+}
+
+enum WorkerTrigger {
+  SCHEDULED
+  WORKFLOW_DISPATCH
+  CONTINUOUS
+  LOCAL_ONCE
+  DASHBOARD
+}
+
+enum WorkerRunStatus {
+  RUNNING
+  SUCCEEDED
+  PARTIAL
+  FAILED
+  TIMED_OUT
+  INTERRUPTED
+  ABANDONED
+}
+
+enum NotificationType {
+  AVAILABLE
+  PARTIAL
+  PROVIDER_ERROR
+  WORKER_HEALTH
+  TEST
+}
+
+enum DeliveryStatus {
+  PENDING
+  SENDING
+  SENT
+  FAILED
+  CANCELLED
+}
+
+enum DataSource {
+  LIVE
+  FIXTURE
+}
+
+// ───────────────────────────── Domain models ─────────────────────────────
+
+model MonitoringRequest {
+  id                   String             @id @default(uuid(7)) @db.Uuid
+  userId               String
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title                String             @db.VarChar(120)
+  transportType        TransportType
+  origin               String             @db.VarChar(64)
+  destination          String             @db.VarChar(64)
+  departureDate        DateTime           @db.Date
+  returnDate           DateTime?          @db.Date
+  adults               Int
+  children             Int                @default(0)
+  infants              Int                @default(0)
+  filters              Json               @default("{}")
+  checkIntervalMinutes Int
+  status               RequestStatus      @default(ACTIVE)
+  notifyPartial        Boolean            @default(false)
+  partialMinSeats      Int                @default(1)
+  notifyProviderErrors Boolean            @default(false)
+  expiresAt            DateTime
+  /// Best status across all targets, denormalised for cheap list queries.
+  latestStatus         AvailabilityStatus?
+  latestObservedAt     DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  targets       MonitoringProvider[]
+  executions    SearchExecution[]
+  snapshots     AvailabilitySnapshot[]
+  notifications Notification[]
+
+  @@index([userId, status])
+  @@index([status, expiresAt])
+  @@map("monitoring_requests")
+}
+
+model Provider {
+  id                      String                    @id @default(uuid(7)) @db.Uuid
+  slug                    String                    @unique @db.VarChar(64)
+  name                    String
+  description             String                    @default("")
+  website                 String
+  enabled                 Boolean                   @default(true)
+  supportedTransportTypes TransportType[]
+  integrationType         IntegrationType
+  /// Verified operational status. Set by verification + live health, never by the mere existence of an adapter.
+  healthStatus            ProviderOperationalStatus @default(UNTESTED)
+  verificationNotes       String                    @default("")
+  isTestProvider          Boolean                   @default(false)
+  lastSuccessfulCheckAt   DateTime?
+  lastFailureAt           DateTime?
+  lastErrorCode           String?
+  lastErrorMessage        String?
+  consecutiveFailures     Int                       @default(0)
+  circuitOpenUntil        DateTime?
+  circuitOpenCount        Int                       @default(0)
+  createdAt               DateTime                  @default(now())
+  updatedAt               DateTime                  @updatedAt
+
+  targets       MonitoringProvider[]
+  executions    SearchExecution[]
+  snapshots     AvailabilitySnapshot[]
+  notifications Notification[]
+  health        ProviderHealth[]
+
+  @@map("providers")
+}
+
+/// One (request × provider × leg) pair: the unit that is scheduled, locked and checked.
+model MonitoringProvider {
+  id                    String              @id @default(uuid(7)) @db.Uuid
+  requestId             String              @db.Uuid
+  request               MonitoringRequest   @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  providerId            String              @db.Uuid
+  provider              Provider            @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  leg                   TripLeg             @default(OUTBOUND)
+  /// Provider-specific configuration for this request (validated by the adapter).
+  config                Json                @default("{}")
+  nextCheckAt           DateTime
+  nextRetryAt           DateTime?
+  lastCheckedAt         DateTime?
+  lastSuccessfulCheckAt DateTime?
+  consecutiveFailures   Int                 @default(0)
+  /// Lease lock: a worker owns this target while lockedUntil is in the future.
+  lockedBy              String?
+  lockedUntil           DateTime?
+  lastStatus            AvailabilityStatus?
+  lastReason            String?
+  lastFingerprint       String?
+  lastObservedAt        DateTime?
+  lastErrorCode         String?
+  lastErrorMessage      String?
+  lastSource            DataSource?
+  /// Start of the current AVAILABLE/PARTIAL episode; used to re-notify when availability returns.
+  availableSince        DateTime?
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  executions    SearchExecution[]
+  snapshots     AvailabilitySnapshot[]
+  notifications Notification[]
+
+  @@unique([requestId, providerId, leg])
+  @@index([nextCheckAt])
+  @@index([providerId])
+  @@map("monitoring_providers")
+}
+
+model SearchExecution {
+  id                 String              @id @default(uuid(7)) @db.Uuid
+  /// Idempotency key: "<runId>:<targetId>". A retried insert for the same run+target is a no-op.
+  executionId        String              @unique
+  runId              String?
+  workerRun          WorkerRun?          @relation(fields: [runId], references: [runId], onDelete: SetNull)
+  requestId          String              @db.Uuid
+  request            MonitoringRequest   @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  providerId         String              @db.Uuid
+  provider           Provider            @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  targetId           String              @db.Uuid
+  target             MonitoringProvider  @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  status             ExecutionStatus     @default(RUNNING)
+  availabilityStatus AvailabilityStatus?
+  attempts           Int                 @default(0)
+  verified           Boolean             @default(false)
+  startedAt          DateTime            @default(now())
+  completedAt        DateTime?
+  durationMs         Int?
+  resultCount        Int?
+  errorCode          String?
+  errorMessage       String?
+  source             DataSource?
+
+  @@index([requestId, startedAt(sort: Desc)])
+  @@index([providerId, startedAt(sort: Desc)])
+  @@index([startedAt])
+  @@index([status, startedAt])
+  @@map("search_executions")
+}
+
+/// A change log of normalised availability. A new row is written only when the state fingerprint changes.
+model AvailabilitySnapshot {
+  id                  String             @id @default(uuid(7)) @db.Uuid
+  requestId           String             @db.Uuid
+  request             MonitoringRequest  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  providerId          String             @db.Uuid
+  provider            Provider           @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  targetId            String             @db.Uuid
+  target              MonitoringProvider @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  leg                 TripLeg
+  status              AvailabilityStatus
+  reason              String?
+  fingerprint         String
+  availableSeats      Int?
+  requestedPassengers Int
+  /// Lowest matching price per ticket, in IRR.
+  price               Int?
+  currency            String?            @db.VarChar(3)
+  departureTime       DateTime?
+  bookingUrl          String?
+  /// Normalised matching options (bounded list).
+  options             Json               @default("[]")
+  source              DataSource
+  /// The search execution that produced this observation (we do not store raw provider bodies).
+  executionId         String?
+  observedAt          DateTime           @default(now())
+
+  notifications Notification[]
+
+  @@index([requestId, observedAt(sort: Desc)])
+  @@index([targetId, observedAt(sort: Desc)])
+  @@index([observedAt])
+  @@map("availability_snapshots")
+}
+
+/// Telegram outbox. Rows are inserted in the same transaction as the snapshot that caused them;
+/// dedupeKey makes the insert idempotent.
+model Notification {
+  id                      String                @id @default(uuid(7)) @db.Uuid
+  dedupeKey               String                @unique
+  type                    NotificationType
+  requestId               String?               @db.Uuid
+  request                 MonitoringRequest?    @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  providerId              String?               @db.Uuid
+  provider                Provider?             @relation(fields: [providerId], references: [id], onDelete: SetNull)
+  targetId                String?               @db.Uuid
+  target                  MonitoringProvider?   @relation(fields: [targetId], references: [id], onDelete: SetNull)
+  snapshotId              String?               @db.Uuid
+  snapshot                AvailabilitySnapshot? @relation(fields: [snapshotId], references: [id], onDelete: SetNull)
+  availabilityFingerprint String?
+  message                 String
+  chatId                  String?
+  deliveryStatus          DeliveryStatus        @default(PENDING)
+  attempts                Int                   @default(0)
+  nextAttemptAt           DateTime              @default(now())
+  lockedUntil             DateTime?
+  /// Set when a send may already have reached Telegram before a crash (reconciliation).
+  possibleDuplicate       Boolean               @default(false)
+  telegramMessageId       String?
+  sentAt                  DateTime?
+  failureReason           String?
+  source                  DataSource            @default(LIVE)
+  createdAt               DateTime              @default(now())
+  updatedAt               DateTime              @updatedAt
+
+  @@index([deliveryStatus, nextAttemptAt])
+  @@index([requestId, createdAt(sort: Desc)])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model WorkerRun {
+  id                 String          @id @default(uuid(7)) @db.Uuid
+  runId              String          @unique
+  trigger            WorkerTrigger
+  githubRunId        String?
+  /// The cron slot this run was scheduled for (GitHub schedule events only).
+  scheduledFor       DateTime?
+  startedAt          DateTime        @default(now())
+  heartbeatAt        DateTime        @default(now())
+  finishedAt         DateTime?
+  status             WorkerRunStatus @default(RUNNING)
+  processedRequests  Int             @default(0)
+  successfulChecks   Int             @default(0)
+  failedChecks       Int             @default(0)
+  skippedChecks      Int             @default(0)
+  notificationsSent  Int             @default(0)
+  durationMs         Int?
+  delayMs            Int?
+  errorMessage       String?
+
+  executions SearchExecution[]
+
+  @@index([startedAt(sort: Desc)])
+  @@index([status, heartbeatAt])
+  @@map("worker_runs")
+}
+
+/// Daily reliability counters per provider.
+model ProviderHealth {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  providerId      String   @db.Uuid
+  provider        Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  day             DateTime @db.Date
+  successCount    Int      @default(0)
+  failureCount    Int      @default(0)
+  timeoutCount    Int      @default(0)
+  blockedCount    Int      @default(0)
+  totalDurationMs Int      @default(0)
+  lastErrorCode   String?
+  lastErrorAt     DateTime?
+  updatedAt       DateTime @updatedAt
+
+  @@unique([providerId, day])
+  @@map("provider_health")
+}
+
+/// Small key/value store for runtime settings ("app", "telegram") and system state ("cleanup").
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("app_settings")
+}
