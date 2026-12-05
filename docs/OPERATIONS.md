@@ -55,6 +55,17 @@ Adjust in **تنظیمات**. Snapshot rows are written only on change, so stead
 `pnpm db:migrate:dev --name <change>` locally → commit the migration → deploy (Vercel's build runs
 `prisma migrate deploy`). CI fails on drift between migrations and `schema.prisma`.
 
+## Forgotten administrator password
+
+Passwords are stored only as scrypt hashes, so they cannot be recovered — set a new one:
+
+1. Put `ADMIN_NEW_PASSWORD=<new password, 12–128 chars>` in the repo-root `.env`.
+2. `RESET_DATABASE_URL="$(neonctl connection-string --project-id <neon project id>)" pnpm admin:reset-password`
+   (omit `RESET_DATABASE_URL` to target `DATABASE_URL`; pass the e-mail as an argument if there are several users).
+3. Remove `ADMIN_NEW_PASSWORD` from `.env`.
+
+The script signs the user out everywhere and clears the login rate limit. It verifies the new hash before exiting.
+
 ## Rotating secrets
 
 - `AUTH_SECRET`: rotate in Vercel and redeploy (all sessions end).

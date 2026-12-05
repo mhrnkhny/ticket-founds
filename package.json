@@ -23,7 +23,8 @@
     "worker:once": "pnpm --filter @tm/worker start:once",
     "worker:continuous": "pnpm --filter @tm/worker start:continuous",
     "worker:cleanup": "pnpm --filter @tm/worker cleanup",
-    "cron:setup": "node scripts/setup-external-cron.mjs"
+    "cron:setup": "node scripts/setup-external-cron.mjs",
+    "admin:reset-password": "tsx apps/web/scripts/reset-admin-password.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
